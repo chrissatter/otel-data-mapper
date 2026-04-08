@@ -1,0 +1,28 @@
+Log Name:      Security
+Source:        Microsoft-Windows-Security-Auditing
+Date:          11/8/2025 5:22:14 PM
+Event ID:      4624
+Task Category: Logon
+Level:         Information
+Keywords:      Audit Success
+User:          N/A
+Computer:      HR-SERVER01.corp.local
+Description:
+An account was successfully logged on.
+
+Subject:
+    Security ID:        NULL SID
+    Account Name:       -
+    Account Domain:     -
+    Logon ID:           0x0
+
+Logon Type:                2
+New Logon:
+    Security ID:        CORP\jsmith
+    Account Name:       jsmith
+    Account Domain:     CORP
+    Logon ID:           0x2f1a6
+Network Information:
+    Workstation Name:   HR-SERVER01
+    Source Network Address: 192.168.10.25
+    Source Port:        50432

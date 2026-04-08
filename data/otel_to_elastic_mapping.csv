@@ -1,0 +1,66 @@
+OpenTelemetry Key,Elastic Field (ECS/APM),Index Pattern,Type,Notes
+service.name,service.name,"traces-*, logs-*, metrics-*",keyword,OTel resource attr → Elastic APM/ECS service name
+service.namespace,service.namespace,"traces-*, logs-*, metrics-*",keyword,Logical group of services
+service.version,service.version,"traces-*, logs-*, metrics-*",keyword,Version of the service
+deployment.environment,service.environment,"traces-*, logs-*, metrics-*",keyword,Environment (prod/stage/dev)
+telemetry.sdk.name,agent.name,"traces-*, logs-*, metrics-*",keyword,"e.g., opentelemetry"
+telemetry.sdk.version,agent.version,"traces-*, logs-*, metrics-*",keyword,SDK version
+telemetry.sdk.language,agent.language.name,"traces-*, logs-*, metrics-*",keyword,"e.g., nodejs, java, python"
+cloud.provider,cloud.provider,"traces-*, logs-*, metrics-*",keyword,"aws, gcp, azure, ..."
+cloud.region,cloud.region,"traces-*, logs-*, metrics-*",keyword,Cloud region
+host.name,host.hostname,"traces-*, logs-*, metrics-*",keyword,Hostname
+host.id,host.id,"traces-*, logs-*, metrics-*",keyword,Unique host id
+container.id,container.id,"traces-*, logs-*, metrics-*",keyword,Container id
+container.name,container.name,"traces-*, logs-*, metrics-*",keyword,Container name
+k8s.namespace.name,kubernetes.namespace,"traces-*, logs-*, metrics-*",keyword,Kubernetes namespace
+k8s.pod.name,kubernetes.pod.name,"traces-*, logs-*, metrics-*",keyword,Pod name
+k8s.pod.uid,kubernetes.pod.uid,"traces-*, logs-*, metrics-*",keyword,Pod UID
+k8s.container.name,kubernetes.container.name,"traces-*, logs-*, metrics-*",keyword,Container name
+k8s.node.name,kubernetes.node.name,"traces-*, logs-*, metrics-*",keyword,Node name
+trace_id,trace.id,traces-*,keyword,Trace identifier
+span_id,span.id,traces-*,keyword,Span identifier
+parent_span_id,parent.id,traces-*,keyword,Parent span id
+span.name,span.name,traces-*,keyword,Span name
+span.kind,span.kind,traces-*,keyword,"internal, server, client, producer, consumer"
+status.code,event.outcome,traces-*,keyword,ok/error mapped to success/failure semantics
+status.message,error.message,traces-*,text,Status message / error detail
+enduser.id,user.id,traces-*,keyword,Authenticated user id
+enduser.role,user.roles,traces-*,keyword,User role(s)
+service.namespace,service.namespace,traces-*,keyword,Service namespace (duplicate for traces)
+http.method,http.request.method,"traces-*, logs-*",keyword,GET/POST/etc.
+http.route,url.path,"traces-*, logs-*",keyword,Route template or path
+http.target,url.path,"traces-*, logs-*",keyword,Target path + query
+http.scheme,url.scheme,"traces-*, logs-*",keyword,http/https
+http.host,url.domain,"traces-*, logs-*",keyword,Host header
+http.url,url.full,"traces-*, logs-*",keyword,Full URL
+http.status_code,http.response.status_code,"traces-*, logs-*",long,Status code
+net.peer.ip,client.ip,"traces-*, logs-*",ip,Client IP
+net.host.ip,host.ip,"traces-*, logs-*",ip,Host IP
+user_agent.original,user_agent.original,"traces-*, logs-*",text/keyword,Raw UA string
+user_agent.name,user_agent.name,"traces-*, logs-*",keyword,Parsed UA name (if parsed)
+user_agent.version,user_agent.version,"traces-*, logs-*",keyword,Parsed UA version
+db.system,db.system,"traces-*, logs-*",keyword,"mysql, postgres, mongodb, ..."
+db.statement,db.statement,"traces-*, logs-*",text,SQL statement
+db.operation,event.action,"traces-*, logs-*",keyword,SELECT/INSERT/etc.
+db.name,db.name,"traces-*, logs-*",keyword,Database name
+db.connection_string,db.connection_string,"traces-*, logs-*",keyword,Masked/partial recommended
+messaging.system,message.queue.name,"traces-*, logs-*",keyword,Kafka/RabbitMQ/etc.
+messaging.destination,destination.address,"traces-*, logs-*",keyword,Topic/queue name
+messaging.operation,event.action,"traces-*, logs-*",keyword,send/receive/process
+messaging.message_id,message.id,"traces-*, logs-*",keyword,Message id
+rpc.system,rpc.system,"traces-*, logs-*",keyword,grpc/jsonrpc/etc.
+rpc.service,rpc.service,"traces-*, logs-*",keyword,Service interface
+rpc.method,rpc.method,"traces-*, logs-*",keyword,Method name
+grpc.status_code,grpc.status_code,"traces-*, logs-*",long,gRPC status code
+exception.type,error.type,"traces-*, logs-*",keyword,Exception class/type
+exception.message,error.message,"traces-*, logs-*",text,Exception message
+exception.stacktrace,error.stack_trace,"traces-*, logs-*",text,Stack trace
+log.severity,log.level,logs-*,keyword,OTel severity (INFO/WARN/…)
+log.severity_number,log.logger.level_num,logs-*,long,Numeric severity (if captured)
+log.record.uid,event.id,logs-*,keyword,Unique log record id
+message,message,logs-*,text,Log message body
+attributes.*,labels.*,"traces-*, logs-*, metrics-*",various,Custom attributes → labels.* (or tags)
+metric.name,metricset.name,metrics-*,keyword,Metricset name / instrument
+metric.type,metric.type,metrics-*,keyword,counter/gauge/histogram
+metric.unit,metric.unit,metrics-*,keyword,"ms, s, by, %"
+service.instance.id,service.node.name,metrics-*,keyword,Service instance identifier

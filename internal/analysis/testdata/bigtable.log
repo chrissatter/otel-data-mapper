@@ -1,0 +1,1 @@
+Creating new bigtable connections. config = BigtableConfig(projectId=box-dev-dp-storage, instanceId=storage-shared-dev)

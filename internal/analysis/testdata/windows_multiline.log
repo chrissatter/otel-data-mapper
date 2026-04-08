@@ -1,0 +1,10 @@
+Date: 10/20/2025 09:35:18 PM
+Source: Microsoft-Windows-Security-Auditing
+Level: Information
+Task Category: Logon
+Keywords: Audit Success
+Event ID: 4624
+Computer: WIN01
+Description:
+An account was successfully logged on.
+

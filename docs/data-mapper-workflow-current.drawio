@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36" version="29.0.3">
+  <diagram id="nK1JJFpZElx93t6K1m5U" name="Analysis Workflow">
+    <mxGraphModel dx="2066" dy="1027" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-1" value="Browser SPA&#xa;(web/static/index.html + app.js)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="160" y="100" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-2" value="Go HTTP Server&#xa;(cmd/server/main.go)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="400" y="490" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-3" value="Analysis Engine&#xa;(internal/analysis/analysis.go)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="760" y="260" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-4" value="detectors.csv&#xa;(embedded via //go:embed)" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="1320" y="120" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-5" value="Metadata Service API&#xa;(fields &amp; extractor catalog)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="1320" y="260" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-6" value="Metadata Database&#xa;(Postgres / Dynamo / etc.)" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="1340" y="430" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-7" value="REST: /api/samples, /api/analyze, /api/detectors" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf;fontSize=12;endArrow=block" parent="1" source="AKJ92cmu7qXRCtgyyUNa-1" target="AKJ92cmu7qXRCtgyyUNa-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-8" value="analysis.Analyze(...) call" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#82b366;fontSize=12;endArrow=block" parent="1" source="AKJ92cmu7qXRCtgyyUNa-2" target="AKJ92cmu7qXRCtgyyUNa-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-9" value="Result JSON&#xa;(records, fieldCatalog, pipelines)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#82b366;fontSize=12;startArrow=oval;endArrow=block" parent="1" source="AKJ92cmu7qXRCtgyyUNa-3" target="AKJ92cmu7qXRCtgyyUNa-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-10" value="HTTP 200 JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d79b00;fontSize=12;startArrow=oval;endArrow=block" parent="1" source="AKJ92cmu7qXRCtgyyUNa-2" target="AKJ92cmu7qXRCtgyyUNa-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-11" value="load detector specs (read-only)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6;fontSize=11;startArrow=oval;endArrow=block" parent="1" source="AKJ92cmu7qXRCtgyyUNa-4" target="AKJ92cmu7qXRCtgyyUNa-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-12" value="call Metadata API (fetch/update fields &amp; extractors)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d6b656;fontSize=11;startArrow=oval;endArrow=block" parent="1" source="AKJ92cmu7qXRCtgyyUNa-5" target="AKJ92cmu7qXRCtgyyUNa-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-13" value="read/write catalog via API" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;fontSize=11;startArrow=oval;endArrow=block" parent="1" source="AKJ92cmu7qXRCtgyyUNa-5" target="AKJ92cmu7qXRCtgyyUNa-6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-14" value="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#6c8ebf;fontStyle=1;fontSize=14" parent="1" vertex="1">
+          <mxGeometry x="380" y="150" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-15" value="2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#82b366;fontStyle=1;fontSize=14" parent="1" vertex="1">
+          <mxGeometry x="630" y="500" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-16" value="3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#9673a6;fontStyle=1;fontSize=14" parent="1" vertex="1">
+          <mxGeometry x="1270" y="120" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-17" value="4" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#d6b656;fontStyle=1;fontSize=14" parent="1" vertex="1">
+          <mxGeometry x="1275" y="260" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-18" value="5" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#b85450;fontStyle=1;fontSize=14" parent="1" vertex="1">
+          <mxGeometry x="1300" y="440" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-19" value="6" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#82b366;fontStyle=1;fontSize=14" parent="1" vertex="1">
+          <mxGeometry x="720" y="320" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="AKJ92cmu7qXRCtgyyUNa-20" value="7" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#d79b00;fontStyle=1;fontSize=14" parent="1" vertex="1">
+          <mxGeometry x="360" y="550" width="30" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

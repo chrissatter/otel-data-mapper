@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  otel-data-mapper:
+    image: otel-data-mapper
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - OTEL_DATA_MAPPER_DATA_DIR=/data
+    volumes:
+      - ./data:/data

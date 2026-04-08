@@ -1,0 +1,85 @@
+==== AWS CloudWatch (EC2) ====
+2025-10-16T12:45:32Z i-0b1234abcd5678ef INFO Instance launched successfully
+2025-10-16T12:45:33Z i-0b1234abcd5678ef METRIC CPUUtilization=8.3%
+2025-10-16T12:45:40Z i-0b1234abcd5678ef WARN DiskReadOps above threshold (245 ops)
+2025-10-16T12:46:12Z i-0b1234abcd5678ef INFO AutoScaling: Instance added to group web-prod-asg
+
+==== Google Cloud Logging (GKE) ====
+{
+  "insertId": "abc123",
+  "jsonPayload": {
+    "severity": "ERROR",
+    "message": "Pod failed to start: ImagePullBackOff",
+    "namespace": "production",
+    "pod": "api-deployment-57cb77d",
+    "container": "api"
+  },
+  "timestamp": "2025-10-16T14:33:18.432Z",
+  "resource": {
+    "type": "k8s_container",
+    "labels": {
+      "project_id": "my-gcp-project",
+      "cluster_name": "prod-cluster",
+      "namespace_name": "production"
+    }
+  }
+}
+
+==== Node.js Express (Winston JSON) ====
+{"timestamp":"2025-10-16T10:12:33.584Z","level":"info","message":"GET /users 200 15ms","requestId":"a1b2c3d4"}
+{"timestamp":"2025-10-16T10:12:34.010Z","level":"error","message":"Database connection timeout","error":{"code":"ETIMEDOUT","host":"db.prod.internal"}}
+
+==== Python Flask (text) ====
+[2025-10-16 10:23:11,400] INFO in app: User login succeeded for user_id=193
+[2025-10-16 10:23:12,205] WARNING in cache: Redis latency detected (325ms)
+[2025-10-16 10:23:15,012] ERROR in routes: Unhandled exception while processing /api/orders
+Traceback (most recent call last):
+  File "routes.py", line 56, in get_order
+    order = db.fetch(order_id)
+DatabaseError: Connection lost
+
+==== Kubernetes kubelet ====
+Oct 16 14:40:23 worker-1 kubelet[1220]: I1016 14:40:23.829081 1220 kubelet.go:1951] SyncLoop (ADD, "api-deployment-57cb77d")
+Oct 16 14:40:24 worker-1 kubelet[1220]: E1016 14:40:24.133221 1220 pod_workers.go:190] Error syncing pod 57cb77d: failed to create containerd task
+
+==== Docker daemon ====
+time="2025-10-16T14:41:12.982356723Z" level=info msg="Container started" container=8d0f5b9c0b2a image="nginx:1.25"
+time="2025-10-16T14:42:15.893242773Z" level=error msg="Error reading container logs" error="unexpected EOF" container=8d0f5b9c0b2a
+
+==== OpenTelemetry Collector ====
+2025-10-16T14:45:13.441Z info    exporterhelper/queued_retry.go:243    Exporting span batch   {"exporter": "otlp", "size": 120}
+2025-10-16T14:45:13.442Z error   otlpexporter/otlp.go:101   Failed to send data to collector: 500 Internal Server Error
+2025-10-16T14:45:13.443Z info    queued_retry.go:289   Exporter failed. Will retry after interval.  {"interval": "5s"}
+
+==== Prometheus scrape ====
+level=info ts=2025-10-16T14:47:02.731Z caller=scrape.go:1174 component="scrape manager" msg="Scrape failed" target="http://api:8080/metrics" err="context deadline exceeded"
+level=debug ts=2025-10-16T14:47:07.732Z caller=scrape.go:1065 msg="Scrape succeeded" target="http://auth:8080/metrics" duration=24.3ms
+
+==== PostgreSQL ====
+2025-10-16 14:51:22.456 UTC [1823] LOG:  connection authorized: user=app db=proddb
+2025-10-16 14:51:24.123 UTC [1823] ERROR:  duplicate key value violates unique constraint "users_pkey"
+2025-10-16 14:51:24.123 UTC [1823] DETAIL:  Key (id)=(1023) already exists.
+2025-10-16 14:51:24.123 UTC [1823] STATEMENT:  INSERT INTO users VALUES (1023, 'jsmith', ...)
+
+==== MongoDB ====
+{"t":{"$date":"2025-10-16T14:53:01.312+00:00"},"s":"I", "c":"COMMAND", "id":51803, "ctx":"conn42","msg":"Slow query","attr":{"type":"command","ns":"appdb.users","command":{"find":"users","filter":{"status":"active"},"limit":1000},"planSummary":"COLLSCAN","keysExamined":0,"docsExamined":150000,"numYields":10,"nreturned":1000,"queryHash":"C3E8B2C9"}}
+
+==== NGINX access log ====
+10.45.22.17 - - [16/Oct/2025:14:55:45 +0000] "GET /api/v1/products HTTP/1.1" 200 2483 "-" "Mozilla/5.0 (Macintosh)" request_time=0.021 upstream_response_time=0.019
+10.45.22.17 - - [16/Oct/2025:14:55:46 +0000] "POST /api/v1/login HTTP/1.1" 401 118 "-" "Mozilla/5.0 (Macintosh)" request_time=0.012
+
+==== Palo Alto Firewall (THREAT) ====
+<14>2025-10-16T14:56:30Z PAN-1 1,2025/10/16 14:56:30,001801000012,THREAT,url,1,2025/10/16 14:56:30,10.0.1.45,8.8.8.8,0.0.0.0,0.0.0.0,Login,critical,spyware,,"Blocked malicious URL",www.badactor.com,1,1,0,0
+
+==== GitHub Actions ====
+2025-10-16T14:57:11.312Z  INFO  Workflow run started: build.yml
+2025-10-16T14:57:12.453Z  INFO  Step: "Install dependencies" completed in 23s
+2025-10-16T14:57:40.812Z  ERROR Step "Run unit tests" failed: exit code 1
+2025-10-16T14:57:41.018Z  INFO  Workflow failed for commit 4e9c12f
+
+==== Jenkins ====
+Started by user admin
+Building in workspace /var/lib/jenkins/workspace/app-build
+[2025-10-16T14:58:15Z] Running npm install
+[2025-10-16T14:58:45Z] Build step 'Execute shell' marked build as failure
+Finished: FAILURE

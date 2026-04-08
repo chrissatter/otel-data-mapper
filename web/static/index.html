@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OTel Data Mapper</title>
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <div>
+          <p class="hero__eyebrow">Prototype</p>
+          <h1>OTel Data Mapper</h1>
+          <p class="hero__subtitle">
+            Explore raw data, detect formats, and sketch OTel & OCSF normalization strategies before wiring production pipelines.
+          </p>
+        </div>
+        <div class="hero__actions hidden" id="heroActions">
+          <button id="heroSamplesButton" class="button button--secondary" type="button">Use Samples</button>
+          <button id="heroUploadButton" class="button button--secondary" type="button">Paste Logs</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="layout__sidebar">
+        <div class="panel">
+          <div class="panel__header">
+            <h2>Data Detectors</h2>
+            <p class="panel__subheader">Explore the built-in log detectors powering the analysis engine.</p>
+          </div>
+          <button id="detectorsButton" class="button button--secondary button--full" type="button">All Detectors</button>
+          <ul id="detectorList" class="list list--detectors"></ul>
+          <div id="detectorPatternContainer" class="type-pattern hidden">
+            <p id="detectorPatternLabel" class="type-pattern__label"></p>
+            <p id="detectorPatternDescription" class="type-pattern__hint"></p>
+            <pre id="detectorPatternDisplay" class="code-block"></pre>
+            <pre id="detectorPatternPretty" class="code-block code-block--muted hidden"></pre>
+            <div id="detectorPatternBreakdown" class="regex-table hidden">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Regex part</th>
+                    <th>Meaning</th>
+                  </tr>
+                </thead>
+                <tbody id="detectorPatternBreakdownBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="layout__content">
+        <div id="introCard" class="panel panel--blank">
+          <h2>Choose a sample to begin</h2>
+          <p>
+            Select a dataset to view parsed records, normalized fields, and candidate metrics derived from the logs. Use the
+            <strong>Paste Logs</strong> button to run the same heuristics against ad-hoc snippets.
+          </p>
+          <div class="intro-actions">
+            <button id="samplesButton" class="button button--primary button--large" type="button">Use Samples</button>
+            <div class="intro-actions__secondary">
+              <button id="uploadToggle" class="button button--secondary" type="button">Paste Logs</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel--blank">
+          <div class="panel__header panel__header--tight">
+            <div>
+              <h3>Mapper Explorer</h3>
+              <p class="panel__subheader">
+                Inspect detectors, mapped fields, and pipeline-ready building blocks surfaced by past analyses.
+              </p>
+            </div>
+            <button id="mapperExplorerButton" class="button button--primary button--small" type="button">
+              Open Explorer
+            </button>
+          </div>
+          <ul style="list-style: none; padding-left: 0;">
+            <li><strong>Browse detectors:</strong> review regex patterns, descriptions, and ownership.</li>
+            <li><strong>Field coverage snapshot:</strong> see which OTEL-aligned fields each detector populates.</li>
+            <li><strong>Pipeline planning:</strong> capture normalization snippets and metric hints before deployment.</li>
+          </ul>
+        </div>
+
+        <div id="analysisView" class="analysis hidden">
+          <div class="panel panel--stretch">
+            <div class="panel__header panel__header--tight">
+              <div>
+                <h2 id="analysisTitle"></h2>
+                <p id="analysisSummary" class="panel__subheader"></p>
+              </div>
+            </div>
+            <div class="grid">
+              <div>
+                <h3>Detected Log Families</h3>
+                <ul id="typeList" class="chip-list"></ul>
+                <div id="typePatternContainer" class="type-pattern hidden">
+                  <p id="typePatternLabel" class="type-pattern__label"></p>
+                  <pre id="typePatternDisplay" class="code-block"></pre>
+                </div>
+              </div>
+              <div>
+                <h3>Field Catalog</h3>
+                <div id="fieldCatalog" class="pill-cloud"></div>
+              </div>
+            </div>
+
+            <div class="section">
+              <h3>Metric Opportunities</h3>
+              <div id="metricList" class="metric-list"></div>
+            </div>
+
+            <div class="section" id="pipelineSection">
+              <button class="section__header section__header--interactive" id="pipelineToggle" aria-expanded="false">
+                <span>
+                  <span class="chevron" aria-hidden="true"></span>
+                  OTel Normalization
+                </span>
+              </button>
+              <div id="pipelineContent" class="pipeline-content hidden">
+                <div class="pipeline-controls">
+                  <button id="mapNormalizedOcsf" class="button button--primary button--small" type="button">Map to OCSF</button>
+                  <button id="mapNormalizedCim" class="button button--primary button--small" type="button">
+                    Map to Splunk CIM
+                  </button>
+                  <button id="mapElastic" class="button button--primary button--small" type="button">Map to Elastic</button>
+                  <button id="mapServiceNow" class="button button--primary button--small" type="button">Map to ServiceNow</button>
+                  <button id="mapCmdb" class="button button--primary button--small" type="button">Map to CMDB</button>
+                  <button id="copyPipeline" class="button button--secondary button--small" type="button">Copy Config</button>
+                  <button id="copyPipelineStatements" class="button button--secondary button--small" type="button">
+                    Copy Statements
+                  </button>
+                </div>
+                <p id="pipelineDescription" class="panel__subheader"></p>
+                <pre id="pipelineConfig" class="code-block"></pre>
+              </div>
+            </div>
+
+            <div class="section" id="ocsfSection">
+              <button class="section__header section__header--interactive" id="ocsfToggle" aria-expanded="false">
+                <span>
+                  <span class="chevron" aria-hidden="true"></span>
+                  OCSF Collector Config
+                </span>
+              </button>
+              <div id="ocsfContent" class="pipeline-content hidden">
+                <div class="pipeline-controls">
+                  <button id="mapCim" class="button button--primary button--small" type="button">
+                    Map to Splunk CIM
+                  </button>
+                  <button id="copyOcsf" class="button button--secondary button--small" type="button">Copy Config</button>
+                </div>
+                <p id="ocsfDescription" class="panel__subheader"></p>
+                <pre id="ocsfConfig" class="code-block"></pre>
+              </div>
+            </div>
+
+            <div class="section" id="cimSection">
+              <button class="section__header section__header--interactive" id="cimToggle" aria-expanded="false">
+                <span>
+                  <span class="chevron" aria-hidden="true"></span>
+                  <span id="cimToggleLabel">OCSF to Splunk CIM Collector Config</span>
+                </span>
+              </button>
+              <div id="cimContent" class="pipeline-content hidden">
+                <div class="pipeline-controls">
+                  <button id="copyCim" class="button button--secondary button--small" type="button">Copy Config</button>
+                </div>
+                <p id="cimDescription" class="panel__subheader"></p>
+                <pre id="cimConfig" class="code-block"></pre>
+              </div>
+            </div>
+
+            <div class="section" id="recordsSection">
+              <button class="section__header section__header--interactive" id="recordsToggle" aria-expanded="false">
+                <span>
+                  <span class="chevron" aria-hidden="true"></span>
+                  OTEL Parsed Records
+                </span>
+              </button>
+              <div id="recordsContent" class="records-content hidden">
+                <p id="otelVersion" class="panel__subheader">OTel schema version: <span id="otelVersionValue">v1.24.0</span></p>
+                <div class="records-controls" id="recordsControls">
+                  <div id="hiddenColumns" class="hidden-columns"></div>
+                  <button id="exportCsvButton" class="button button--secondary button--small" type="button">Export CSV</button>
+                </div>
+                <div class="records" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr id="recordHeader"></tr>
+                    </thead>
+                    <tbody id="recordTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="section" id="ocsfRecordsSection">
+              <button class="section__header section__header--interactive" id="ocsfRecordsToggle" aria-expanded="false">
+                <span>
+                  <span class="chevron" aria-hidden="true"></span>
+                  OCSF Parsed Records
+                </span>
+              </button>
+              <div id="ocsfRecordsContent" class="records-content hidden">
+                <p class="panel__subheader">Preview fields mapped to the Open Cybersecurity Schema Framework.</p>
+                <div class="records-controls">
+                  <button id="exportOcsfCsvButton" class="button button--secondary button--small" type="button">Export CSV</button>
+                </div>
+                <div class="records" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr id="ocsfRecordHeader"></tr>
+                    </thead>
+                    <tbody id="ocsfRecordTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="section section--notes">
+              <h3>Analyzer Notes</h3>
+              <ul id="notesList" class="list list--note"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="uploadDialog" class="upload">
+      <form method="dialog" class="upload__form">
+        <header>
+          <h2>Analyze pasted logs</h2>
+          <button type="button" class="button button--link" id="uploadClose">Close</button>
+        </header>
+        <p>Paste a small log snippet (max 2&nbsp;MB). We'll run the same detectors used for the sample catalog.</p>
+        <textarea id="uploadTextarea" rows="10" placeholder="Paste raw logs or JSON events here"></textarea>
+        <footer>
+          <button type="submit" class="button button--primary" id="uploadSubmit">Analyze</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="detectorsDialog" class="detectors-dialog">
+      <form method="dialog" class="detectors-dialog__form">
+        <header>
+          <div>
+            <p class="dialog__eyebrow">Registered Detectors</p>
+            <h3 class="dialog__title">Detector Catalog</h3>
+            <p class="dialog__subtitle">Review the registry backing the detection heuristics.</p>
+          </div>
+          <button type="button" class="button button--link" id="detectorsClose">Close</button>
+        </header>
+        <div class="detectors-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Pattern</th>
+              </tr>
+            </thead>
+            <tbody id="detectorsTableBody"></tbody>
+          </table>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="detectorPatternDialog" class="detectors-dialog">
+      <form method="dialog" class="detectors-dialog__form">
+        <header>
+          <div>
+            <p class="dialog__eyebrow">Detector Pattern</p>
+            <h3 id="detectorPatternDialogLabel" class="dialog__title"></h3>
+            <p id="detectorPatternDialogDescription" class="dialog__subtitle"></p>
+          </div>
+          <button type="button" class="button button--link" id="detectorPatternClose">Close</button>
+        </header>
+        <pre id="detectorPatternDialogDisplay" class="code-block"></pre>
+        <pre id="detectorPatternDialogPretty" class="code-block code-block--muted hidden"></pre>
+        <div id="detectorPatternDialogBreakdown" class="regex-table hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>Regex part</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody id="detectorPatternDialogBreakdownBody"></tbody>
+          </table>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="cimDialog" class="upload">
+      <form method="dialog" class="upload__form">
+        <header>
+          <h2 id="cimDialogTitle">Splunk CIM Field Mapping</h2>
+          <button type="button" class="button button--link" id="cimClose">Close</button>
+        </header>
+        <p id="cimDialogDescription">
+          Review how the selected attributes align with Splunk&apos;s Common Information Model.
+        </p>
+        <div class="records" tabindex="0">
+          <div class="mapping-upload" id="serviceNowUploadContainer">
+            <button id="serviceNowUploadButton" class="button button--secondary button--small" type="button">
+              Upload ServiceNow Dictionary
+            </button>
+            <input id="serviceNowUploadInput" class="mapping-upload__input" type="file" accept=".csv,.json" hidden />
+          </div>
+          <table class="cim-table">
+            <thead>
+              <tr>
+                <th id="cimFieldHeader">Splunk CIM Field</th>
+                <th>Source Attribute</th>
+                <th>Sample Value</th>
+              </tr>
+            </thead>
+            <tbody id="cimTableBody"></tbody>
+          </table>
+        </div>
+        <footer>
+          <button type="submit" class="button button--primary">Done</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="mapperExplorerDialog" class="detectors-dialog">
+      <form method="dialog" class="detectors-dialog__form">
+        <header>
+          <h2 class="dialog__title">Mapper Explorer</h2>
+          <p class="dialog__subtitle">Detectors paired with the fields they currently populate.</p>
+        </header>
+        <button type="button" class="button button--link" id="mapperExplorerClose">Close</button>
+        <div class="detectors-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Detector</th>
+                <th>Log Type</th>
+              </tr>
+            </thead>
+            <tbody id="mapperExplorerTableBody"></tbody>
+          </table>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="mapperExplorerPatternDialog" class="detectors-dialog">
+      <form method="dialog" class="detectors-dialog__form">
+        <header>
+          <p class="dialog__eyebrow">Detector Pattern</p>
+          <h3 id="mapperExplorerPatternTitle" class="dialog__title"></h3>
+          <p id="mapperExplorerPatternSubtitle" class="dialog__subtitle"></p>
+        </header>
+        <button type="button" class="button button--link" id="mapperExplorerPatternClose">Close</button>
+        <section>
+          <p class="dialog__subtitle">Field extractors configured for this log type.</p>
+          <div class="detectors-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Method</th>
+                  <th>Expression</th>
+                </tr>
+              </thead>
+              <tbody id="mapperExplorerFieldTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </form>
+    </dialog>
+
+    <footer class="footer">
+      <small>
+        OTel schemas referenced from the
+        <a href="https://opentelemetry.io/docs/specs/otel/schemas/" target="_blank" rel="noreferrer">OpenTelemetry Spec</a>.
+      </small>
+    </footer>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

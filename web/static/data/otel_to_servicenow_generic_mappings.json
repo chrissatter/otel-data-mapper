@@ -1,0 +1,198 @@
+[
+  {
+    "otel_key": "service.name",
+    "servicenow_field": "em_event.resource"
+  },
+  {
+    "otel_key": "service.name",
+    "servicenow_field": "cmdb_ci_service.name (inferred)"
+  },
+  {
+    "otel_key": "service.namespace",
+    "servicenow_field": "em_event.additional_info.service.namespace"
+  },
+  {
+    "otel_key": "service.version",
+    "servicenow_field": "em_event.additional_info.service.version"
+  },
+  {
+    "otel_key": "deployment.environment",
+    "servicenow_field": "em_event.additional_info.environment"
+  },
+  {
+    "otel_key": "telemetry.sdk.name",
+    "servicenow_field": "em_event.source"
+  },
+  {
+    "otel_key": "telemetry.sdk.version",
+    "servicenow_field": "em_event.additional_info.telemetry.sdk.version"
+  },
+  {
+    "otel_key": "host.name",
+    "servicenow_field": "em_event.node"
+  },
+  {
+    "otel_key": "host.id",
+    "servicenow_field": "em_event.additional_info.host.id"
+  },
+  {
+    "otel_key": "cloud.provider",
+    "servicenow_field": "em_event.additional_info.cloud.provider"
+  },
+  {
+    "otel_key": "cloud.region",
+    "servicenow_field": "em_event.additional_info.cloud.region"
+  },
+  {
+    "otel_key": "k8s.namespace.name",
+    "servicenow_field": "em_event.additional_info.kubernetes.namespace"
+  },
+  {
+    "otel_key": "k8s.pod.name",
+    "servicenow_field": "em_event.resource"
+  },
+  {
+    "otel_key": "k8s.pod.uid",
+    "servicenow_field": "em_event.additional_info.kubernetes.pod.uid"
+  },
+  {
+    "otel_key": "k8s.container.name",
+    "servicenow_field": "em_event.additional_info.kubernetes.container.name"
+  },
+  {
+    "otel_key": "k8s.node.name",
+    "servicenow_field": "em_event.node"
+  },
+  {
+    "otel_key": "trace_id",
+    "servicenow_field": "em_event.message_key"
+  },
+  {
+    "otel_key": "span_id",
+    "servicenow_field": "em_event.additional_info.span.id"
+  },
+  {
+    "otel_key": "parent_span_id",
+    "servicenow_field": "em_event.additional_info.parent.span.id"
+  },
+  {
+    "otel_key": "span.name",
+    "servicenow_field": "em_event.description"
+  },
+  {
+    "otel_key": "span.kind",
+    "servicenow_field": "em_event.additional_info.span.kind"
+  },
+  {
+    "otel_key": "status.code",
+    "servicenow_field": "em_event.severity"
+  },
+  {
+    "otel_key": "status.message",
+    "servicenow_field": "em_event.additional_info.error.message"
+  },
+  {
+    "otel_key": "enduser.id",
+    "servicenow_field": "em_event.additional_info.user.id"
+  },
+  {
+    "otel_key": "enduser.role",
+    "servicenow_field": "em_event.additional_info.user.roles"
+  },
+  {
+    "otel_key": "http.method",
+    "servicenow_field": "em_event.additional_info.http.method"
+  },
+  {
+    "otel_key": "http.route",
+    "servicenow_field": "em_event.additional_info.url.path"
+  },
+  {
+    "otel_key": "http.url",
+    "servicenow_field": "em_event.additional_info.url.full"
+  },
+  {
+    "otel_key": "http.status_code",
+    "servicenow_field": "em_event.severity"
+  },
+  {
+    "otel_key": "user_agent.original",
+    "servicenow_field": "em_event.additional_info.user_agent.original"
+  },
+  {
+    "otel_key": "net.peer.ip",
+    "servicenow_field": "em_event.additional_info.client.ip"
+  },
+  {
+    "otel_key": "net.host.ip",
+    "servicenow_field": "em_event.additional_info.host.ip"
+  },
+  {
+    "otel_key": "db.system",
+    "servicenow_field": "em_event.additional_info.db.system"
+  },
+  {
+    "otel_key": "db.statement",
+    "servicenow_field": "em_event.additional_info.db.statement"
+  },
+  {
+    "otel_key": "db.operation",
+    "servicenow_field": "em_event.additional_info.event.action"
+  },
+  {
+    "otel_key": "db.name",
+    "servicenow_field": "em_event.additional_info.db.name"
+  },
+  {
+    "otel_key": "messaging.system",
+    "servicenow_field": "em_event.additional_info.messaging.system"
+  },
+  {
+    "otel_key": "messaging.destination",
+    "servicenow_field": "em_event.additional_info.destination.address"
+  },
+  {
+    "otel_key": "messaging.operation",
+    "servicenow_field": "em_event.additional_info.event.action"
+  },
+  {
+    "otel_key": "exception.type",
+    "servicenow_field": "em_event.additional_info.error.type"
+  },
+  {
+    "otel_key": "exception.message",
+    "servicenow_field": "em_event.additional_info.error.message"
+  },
+  {
+    "otel_key": "exception.stacktrace",
+    "servicenow_field": "em_event.additional_info.error.stack_trace"
+  },
+  {
+    "otel_key": "log.severity",
+    "servicenow_field": "em_event.severity"
+  },
+  {
+    "otel_key": "message",
+    "servicenow_field": "em_event.description"
+  },
+  {
+    "otel_key": "metric.name",
+    "servicenow_field": "em_event.additional_info.metric.name"
+  },
+  {
+    "otel_key": "metric.type",
+    "servicenow_field": "em_event.additional_info.metric.type"
+  },
+  {
+    "otel_key": "metric.unit",
+    "servicenow_field": "em_event.additional_info.metric.unit"
+  },
+  {
+    "otel_key": "service.instance.id",
+    "servicenow_field": "em_event.additional_info.service.instance.id"
+  },
+  {
+    "otel_key": "attributes.*",
+    "servicenow_field": "em_event.additional_info.*"
+  }
+]

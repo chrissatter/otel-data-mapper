@@ -1,0 +1,50 @@
+Category,OpenTelemetry Key,Example,ServiceNow Target (Table.Field),Purpose / Notes,Suggested Mapping/Rule
+Resource,service.name,checkout-api,em_event.resource,Identify impacted resource/service on event,Set directly; also store in additional_info.service.name
+Resource,service.name,checkout-api,cmdb_ci_service.name (inferred),Name for inferred service CI via Service Graph Connector,Create/relate CI via SGC for OpenTelemetry
+Resource,service.namespace,payments,em_event.additional_info.service.namespace,Logical grouping for service,Keep as Additional information JSON
+Resource,service.version,1.2.3,em_event.additional_info.service.version,Version context for events/alerts,Keep as Additional information JSON
+Resource,deployment.environment,prod,em_event.additional_info.environment,Environment (prod/stage/dev),Consider field mapping to Alert field if desired
+Resource,telemetry.sdk.name,opentelemetry,em_event.source,Event source system,"If you have a dedicated connector name, use that instead"
+Resource,telemetry.sdk.version,1.29.0,em_event.additional_info.telemetry.sdk.version,SDK version,Keep as Additional information JSON
+Infra,host.name,ip-10-0-0-12,em_event.node,Originating node/host,Map to node for correlation with alerts
+Infra,host.id,i-0abcd1234,em_event.additional_info.host.id,Cloud/VM unique id,Keep as Additional information JSON
+Infra,cloud.provider,aws,em_event.additional_info.cloud.provider,Cloud provider,Optional enrichment
+Infra,cloud.region,us-east-1,em_event.additional_info.cloud.region,Cloud region,Optional enrichment
+Kubernetes,k8s.namespace.name,payments,em_event.additional_info.kubernetes.namespace,K8s namespace context,Keep as Additional information JSON
+Kubernetes,k8s.pod.name,checkout-api-7df9c,em_event.resource,Specific workload object,Use as resource if more specific than service.name
+Kubernetes,k8s.pod.uid,d1e2f3...,em_event.additional_info.kubernetes.pod.uid,Stable pod uid,Additional information
+Kubernetes,k8s.container.name,app,em_event.additional_info.kubernetes.container.name,Container name,Additional information
+Kubernetes,k8s.node.name,ip-10-0-0-9,em_event.node,Underlying node,Alternative to host.name
+Trace,trace_id,4bf92f3577b34da6a3ce929d0e0e4736,em_event.message_key,De-dup/correlation key for event/alert,Use hash of service.name + trace_id or span attributes
+Trace,span_id,00f067aa0ba902b7,em_event.additional_info.span.id,Span identifier,Additional information
+Trace,parent_span_id,b00b1e...,em_event.additional_info.parent.span.id,Parent span,Additional information
+Trace,span.name,HTTP GET /checkout,em_event.description,Human-readable description,Compose description from span name + error/latency
+Trace,span.kind,server,em_event.additional_info.span.kind,Kind of span,Additional information
+Trace,status.code,ERROR,em_event.severity,Event severity (0-5),Map ERROR/WARN/OK to SN severity using Event Field Mapping
+Trace,status.message,DB timeout,em_event.additional_info.error.message,Error detail,Additional information
+User,enduser.id,user-123,em_event.additional_info.user.id,End-user context,Additional information
+User,enduser.role,admin,em_event.additional_info.user.roles,User role,Additional information
+HTTP,http.method,GET,em_event.additional_info.http.method,Request method,Additional information
+HTTP,http.route,/checkout,em_event.additional_info.url.path,Route/path,Additional information
+HTTP,http.url,https://shop/checkout,em_event.additional_info.url.full,Full URL,Additional information
+HTTP,http.status_code,500,em_event.severity,Map status to severity,"Use Event Field Mapping or rules (e.g., 5xx => Critical; 4xx => Minor)"
+HTTP,user_agent.original,Mozilla/5.0 ...,em_event.additional_info.user_agent.original,User agent,Additional information
+HTTP,net.peer.ip,203.0.113.5,em_event.additional_info.client.ip,Client IP,Additional information
+HTTP,net.host.ip,10.0.0.12,em_event.additional_info.host.ip,Host IP,Additional information
+DB,db.system,postgresql,em_event.additional_info.db.system,DB engine,Additional information
+DB,db.statement,SELECT ...,em_event.additional_info.db.statement,SQL text,Consider truncation/scrubbing; Additional information
+DB,db.operation,SELECT,em_event.additional_info.event.action,Operation/action,Additional information
+DB,db.name,orders,em_event.additional_info.db.name,DB name,Additional information
+Messaging,messaging.system,kafka,em_event.additional_info.messaging.system,Messaging system,Additional information
+Messaging,messaging.destination,orders-topic,em_event.additional_info.destination.address,Topic/queue,Additional information
+Messaging,messaging.operation,process,em_event.additional_info.event.action,Operation,Additional information
+Exception,exception.type,TimeoutException,em_event.additional_info.error.type,Exception type,Additional information
+Exception,exception.message,Timed out,em_event.additional_info.error.message,Exception message,Additional information
+Exception,exception.stacktrace,<stack>,em_event.additional_info.error.stack_trace,Stack trace,Additional information (large)
+Logs,log.severity,WARN,em_event.severity,Map to 0-5,"Use mapping rule e.g., DEBUG=4, INFO=4, WARN=3, ERROR=1 (adjust to policy)"
+Logs,message,Failed to charge,em_event.description,Event description,Compose with context
+Metrics,metric.name,http.server.duration,em_event.additional_info.metric.name,Metric name/instrument,Additional information
+Metrics,metric.type,histogram,em_event.additional_info.metric.type,Metric type,Additional information
+Metrics,metric.unit,ms,em_event.additional_info.metric.unit,Units,Additional information
+Metrics,service.instance.id,checkout-api-42,em_event.additional_info.service.instance.id,Instance id,Additional information
+General,attributes.*,any,em_event.additional_info.*,Arbitrary attributes,Keep vendor/OTel attributes as JSON in additional_info

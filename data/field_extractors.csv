@@ -1,0 +1,53 @@
+log_type,field,method,expression,alias
+cef_security,cef.device_product,regex,CEF:[^|]*\|[^|]*\|(?P<device_product>[^|]*)\|,device_product
+cef_security,cef.device_vendor,regex,CEF:[^|]*\|(?P<device_vendor>[^|]*)\|,device_vendor
+cef_security,cef.device_version,regex,CEF:[^|]*\|[^|]*\|[^|]*\|(?P<device_version>[^|]*)\|,device_version
+cef_security,cef.extension.cs1,regex,\bcs1=(?P<cs1>[^\s]+),cs1
+cef_security,cef.extension.cs1Label,regex,\bcs1Label=(?P<cs1Label>[^\s]+),cs1Label
+cef_security,cef.extension.cs2,regex,\bcs2=(?P<cs2>[^\s]+),cs2
+cef_security,cef.extension.cs2Label,regex,\bcs2Label=(?P<cs2Label>[^\s]+),cs2Label
+cef_security,cef.extension.duser,regex,\bduser=(?P<duser>[^\s]+),duser
+cef_security,cef.extension.msg,regex,\bmsg=(?P<msg>.*),msg
+cef_security,cef.extension.shost,regex,\bshost=(?P<shost>.+?)\s*cs1Label=,shost
+cef_security,cef.extension.src,regex,\bsrc=(?P<src>[^\s]+),src
+cef_security,cef.extension.suser,regex,\bsuser=(?P<suser>[^\s]+),suser
+cef_security,cef.signature_id,regex,CEF:[^|]*\|[^|]*\|[^|]*\|[^|]*\|(?P<signature_id>[^|]*)\|,signature_id
+dns_resolver,client.address,regex,\[[A-Z]+\]\s+(?P<client_address>[0-9A-Fa-f:\.]+),client_address
+dns_resolver,client.port,regex,(?P<client_port>\d+)\s+-\s+,client_port
+dns_resolver,dns.header_flags,regex,"\s+(?P<dns_header_flags>(?:qr|rd|ra|ad|,)+)",dns_header_flags
+dns_resolver,dns.id,regex,"-\s+(?P<dns_id>\d+)\s+""",dns_id
+dns_resolver,dns.question.class,regex,"""\w+\s+(?P<dns_question_class>\w+)\s+[^""']+""",dns_question_class
+dns_resolver,dns.question.name,regex,"""\w+\s+\w+\s+(?P<dns_question_name>[^""']+)""",dns_question_name
+dns_resolver,dns.question.type,regex,"""(?P<dns_question_type>\w+)\s+\w+\s+[^""']+""",dns_question_type
+dns_resolver,dns.response.size,regex,\s+(?P<dns_response_size>\d+)\s+\d+,dns_response_size
+dns_resolver,dns.response.time_sec,regex,\s+(?P<dns_response_time_sec>\d+(?:\.\d+)?)$,dns_response_time_sec
+dns_resolver,dns.response_code,regex,"""\s+(?P<dns_response_code>\S+)",dns_response_code
+http_access,client.address,regex,^(?P<client_address>\S+),client_address
+http_access,http.request.header.referer,regex,"""\s\d{3}\s\d+\s""(?P<http_request_header_referer>[^""]*)""",http_request_header_referer
+http_access,http.request.method,regex,"""(?P<http_request_method>[A-Z]+)\s",http_request_method
+http_access,http.response.body.size,regex,"""\s\d{3}\s(?P<http_response_body_size>\d+)",http_response_body_size
+http_access,http.response.status_code,regex,"""\s(?P<http_response_status_code>\d{3})\s",http_response_status_code
+http_access,url.path,regex,"""(?:GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS)\s(?P<url_path>[^ ]+)",url_path
+http_access,user_agent.original,regex,""" ""(?P<user_agent_original>.+)""$",user_agent_original
+kubernetes_event,k8s.pod.uid,regex,^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z) \[(?P<pod>[\w\-_.]+)\] \[(?P<severity>[^\]]+)\] (?P<message>.*)$,pod
+kubernetes_event,log.level,regex,^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z) \[(?P<pod>[\w\-_.]+)\] \[(?P<severity>[^\]]+)\] (?P<message>.*)$,severity
+kubernetes_event,message,regex,^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z) \[(?P<pod>[\w\-_.]+)\] \[(?P<severity>[^\]]+)\] (?P<message>.*)$,message
+syslog,host,regex,"^(?P<tsMon>\w{3})\s+(?P<tsDay>\d{1,2})\s+(?P<tsTime>\d{2}:\d{2}:\d{2}) (?P<host>\S+) (?P<process>[^\[:]+)(?:\[(?P<pid>\d+)\])?: (?P<body>.*)$",host
+syslog,message,regex,"^(?P<tsMon>\w{3})\s+(?P<tsDay>\d{1,2})\s+(?P<tsTime>\d{2}:\d{2}:\d{2}) (?P<host>\S+) (?P<process>[^\[:]+)(?:\[(?P<pid>\d+)\])?: (?P<body>.*)$",body
+syslog,pid,regex,"^(?P<tsMon>\w{3})\s+(?P<tsDay>\d{1,2})\s+(?P<tsTime>\d{2}:\d{2}:\d{2}) (?P<host>\S+) (?P<process>[^\[:]+)(?:\[(?P<pid>\d+)\])?: (?P<body>.*)$",pid
+syslog,process,regex,"^(?P<tsMon>\w{3})\s+(?P<tsDay>\d{1,2})\s+(?P<tsTime>\d{2}:\d{2}:\d{2}) (?P<host>\S+) (?P<process>[^\[:]+)(?:\[(?P<pid>\d+)\])?: (?P<body>.*)$",process
+cisco_ios,cisco.facility,regex,%(?P<cisco_facility>[A-Z0-9_-]+)-\d+-[A-Z0-9_-]+:,cisco_facility
+cisco_ios,event.severity,regex,%(?:[A-Z0-9_-]+)-(?P<event_severity>\d+)-[A-Z0-9_-]+:,event_severity
+cisco_ios,cisco.mnemonic,regex,%(?:[A-Z0-9_-]+)-\d+-(?P<cisco_mnemonic>[A-Z0-9_-]+):,cisco_mnemonic
+cisco_ios,network.interface.name,regex,Interface (?P<network_interface_name>[^,]+),network_interface_name
+cisco_ios,event.state,regex,changed state to (?P<event_state>\w+),event_state
+windows_event,event.action,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",taskCategory
+windows_event,event.code,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",eventCode
+windows_event,event.provider,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",sourceName
+windows_event,event.reason,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",keywords
+windows_event,event.type,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",eventType
+windows_event,host.name,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",computerName
+windows_event,log.file.name,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",logName
+windows_event,log.record_id,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",recordNumber
+windows_event,message,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",message
+windows_event,winlog.task,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",taskCategory

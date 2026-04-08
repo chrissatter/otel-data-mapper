@@ -1,0 +1,161 @@
+name,type,pattern_key,pattern,handler,description,pretty_pattern,regex_breakdown
+windows_single_line,windows_event,windows_single_line,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",windows_single,Single-line export from Windows Event Logs with timestamp and key=value sections.,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM))
+ LogName=(?P<logName>\S+)
+ SourceName=(?P<sourceName>.+?)
+ EventCode=(?P<eventCode>\d+)
+ EventType=(?P<eventType>\d+)
+ Type=(?P<type>\S+)
+ ComputerName=(?P<computerName>\S+)
+ TaskCategory=(?P<taskCategory>[^ ]+)
+ OpCode=(?P<opCode>\S+)
+ RecordNumber=(?P<recordNumber>\S+)
+ Keywords=(?P<keywords>.+?)
+ Message=(?P<message>.*)$","[{""part"": ""^"", ""meaning"": ""Start of line""}, {""part"": ""(?P<timestamp>\\d{2}/\\d{2}/\\d{4} \\d{1,2}:\\d{2}:\\d{2} (?:AM|PM))"", ""meaning"": ""12/31/2025 11:59:59 AM formatted timestamp""}, {""part"": ""LogName=(?P<logName>\\S+)"", ""meaning"": ""LogName field (System, Security, etc.)""}, {""part"": ""SourceName=(?P<sourceName>.+?)"", ""meaning"": ""Source provider name""}, {""part"": ""EventCode=(?P<eventCode>\\d+)"", ""meaning"": ""Numeric event code""}, {""part"": ""EventType=(?P<eventType>\\d+)"", ""meaning"": ""Event type identifier""}, {""part"": ""Type=(?P<type>\\S+)"", ""meaning"": ""Entry type string""}, {""part"": ""ComputerName=(?P<computerName>\\S+)"", ""meaning"": ""Computer/host name""}, {""part"": ""TaskCategory=(?P<taskCategory>[^ ]+)"", ""meaning"": ""Task category""}, {""part"": ""OpCode=(?P<opCode>\\S+)"", ""meaning"": ""Operation code""}, {""part"": ""RecordNumber=(?P<recordNumber>\\S+)"", ""meaning"": ""Record identifier""}, {""part"": ""Keywords=(?P<keywords>.+?)"", ""meaning"": ""Keyword list""}, {""part"": ""Message=(?P<message>.*)"", ""meaning"": ""Event message body""}, {""part"": ""$"", ""meaning"": ""End of line""}]"
+windows_event,windows_event,,"(?ms)^Log Name:\s+(?P<log_name>[^\r\n]+)\r?\nSource:\s+(?P<source>[^\r\n]+)\r?\nDate:\s+(?P<timestamp>[^\r\n]+)\r?\nEvent ID:\s+(?P<event_id>\d+)\r?\nTask Category:\s+(?P<task_category>[^\r\n]+)\r?\nLevel:\s+(?P<level>[^\r\n]+)\r?\nKeywords:\s+(?P<keywords>[^\r\n]+)\r?\nUser:\s+(?P<user>[^\r\n]+)\r?\nComputer:\s+(?P<computer>[^\r\n]+)",windows_header,"Multi-line Windows Event Viewer export with labeled header block.","^Log Name:\s+(?P<log_name>[^\r\n]+)
+ Source:\s+(?P<source>[^\r\n]+)
+ Date:\s+(?P<timestamp>[^\r\n]+)
+ Event ID:\s+(?P<event_id>\d+)
+ Task Category:\s+(?P<task_category>[^\r\n]+)
+ Level:\s+(?P<level>[^\r\n]+)
+ Keywords:\s+(?P<keywords>[^\r\n]+)
+ User:\s+(?P<user>[^\r\n]+)
+ Computer:\s+(?P<computer>[^\r\n]+)","[{""part"": ""^"", ""meaning"": ""Start of header block""}, {""part"": ""Log Name:\\s+(?P<log_name>[^\\r\\n]+)"", ""meaning"": ""Windows channel (Security, System, etc.)""}, {""part"": ""Source:\\s+(?P<source>[^\\r\\n]+)"", ""meaning"": ""Provider / source name""}, {""part"": ""Date:\\s+(?P<timestamp>[^\\r\\n]+)"", ""meaning"": ""Localized timestamp string from Event Viewer""}, {""part"": ""Event ID:\\s+(?P<event_id>\\d+)"", ""meaning"": ""Numeric Event ID""}, {""part"": ""Task Category:\\s+(?P<task_category>[^\\r\\n]+)"", ""meaning"": ""Task category text""}, {""part"": ""Level:\\s+(?P<level>[^\\r\\n]+)"", ""meaning"": ""Level / severity label""}, {""part"": ""Keywords:\\s+(?P<keywords>[^\\r\\n]+)"", ""meaning"": ""Keyword block (Audit Success, etc.)""}, {""part"": ""User:\\s+(?P<user>[^\\r\\n]+)"", ""meaning"": ""User column value from header""}, {""part"": ""Computer:\\s+(?P<computer>[^\\r\\n]+)"", ""meaning"": ""Computer / host field from header""}]"
+windows_event_xml,windows_event_xml,windows_event_xml,"(?s)^<Event[\s>].*?</Event>",windows_xml,"Windows Event XML payload exported from EVTX logs.","<Event ...>\n  <System>...</System>\n  <EventData>...</EventData>\n</Event>","[{""part"": ""^"", ""meaning"": ""Start of XML payload""}, {""part"": ""<Event[\\s>].*?</Event>"", ""meaning"": ""Complete Windows Event block""}, {""part"": ""$"", ""meaning"": ""End of payload""}]"
+windows_event_json,windows_event_json,windows_event_json,,windows_json,"Windows Event payload serialized as structured JSON (EventID, ProviderName, EventData).",,
+csv_firewall,csv_firewall,csv_firewall,"^""[^""]+""(,""[^""]*""){10,}$",csv_firewall,Quoted CSV firewall telemetry rows containing at least 11 columns.,"^""[^""]+""
+ (,""[^""]*""){10,}$","[{""part"": ""^"", ""meaning"": ""Start of line""}, {""part"": ""\""[^\""\n]+\"""", ""meaning"": ""First quoted column""}, {""part"": ""(,\\\""[^\\\""]*\\\""){10,}"", ""meaning"": ""At least ten additional comma+quoted columns""}, {""part"": ""$"", ""meaning"": ""End of line""}]"
+coredns_primary,dns_resolver,coredns,"^\\[(?P<level>[A-Z]+)]\\s+(?P<client>\\S+)\\s+-\\s+(?P<queryId>\\d+)\\s+""(?P<query>[^""]+)""\\s+(?P<rcode>\\S+)\\s+(?P<flags>\\S+)\\s+(?P<size>\\d+)\\s+(?P<duration>\\d+(?:\\.\\d+)?)$",coredns,"CoreDNS resolver log with level, client, query metadata, and duration.","^\[(?P<level>[A-Z]+)]
+ \s+(?P<client>\S+)
+ \s+-\s+
+ (?P<queryId>\d+)
+ \s+""(?P<query>[^""]+)""
+ \s+(?P<rcode>\S+)
+ \s+(?P<flags>\S+)
+ \s+(?P<size>\d+)
+ \s+(?P<duration>\d+(?:\.\d+)?)$","[{""part"": ""^"", ""meaning"": ""Start of line""}, {""part"": ""\\[(?P<level>[A-Z]+)]"", ""meaning"": ""Log level""}, {""part"": ""(?P<client>\\\\S+)"", ""meaning"": ""Client IP""}, {""part"": ""-"", ""meaning"": ""Literal dash delimiter""}, {""part"": ""(?P<queryId>\\\\d+)"", ""meaning"": ""Numeric query ID""}, {""part"": ""\""(?P<query>[^\\\""]+)\"""", ""meaning"": ""Queried domain""}, {""part"": ""(?P<rcode>\\\\S+)"", ""meaning"": ""Return code""}, {""part"": ""(?P<flags>\\\\S+)"", ""meaning"": ""Flag set""}, {""part"": ""(?P<size>\\\\d+)"", ""meaning"": ""Payload size""}, {""part"": ""(?P<duration>\\\\d+(?:\\\\.\\\\d+)?)"", ""meaning"": ""Response duration seconds""}, {""part"": ""$"", ""meaning"": ""End of line""}]"
+coredns_fallback,dns_resolver,dns_resolver_fallback,"^\\[(?P<level>[A-Z]+)]\\s+(?P<client>\\S+)\\s+-\\s+(?P<queryId>\\d+)\\s+""(?P<query>[^""]+)""\\s+(?P<rcode>\\S+)\\s+(?P<flags>\\S+)\\s+(?P<size>\\d+)\\s+(?P<duration>\\S+)$",coredns,Fallback CoreDNS format where duration is any non-space token.,"^\[(?P<level>[A-Z]+)]
+ \s+(?P<client>\S+)
+ \s+-\s+
+ (?P<queryId>\d+)
+ \s+""(?P<query>[^""]+)""
+ \s+(?P<rcode>\S+)
+ \s+(?P<flags>\S+)
+ \s+(?P<size>\d+)
+ \s+(?P<duration>\S+)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""\\[(?P<level>[A-Z]+)]"", ""meaning"": ""Log level""}, {""part"": ""(?P<client>\\\\S+)"", ""meaning"": ""Client IP""}, {""part"": ""-"", ""meaning"": ""Literal dash""}, {""part"": ""(?P<queryId>\\\\d+)"", ""meaning"": ""Query ID""}, {""part"": ""\""(?P<query>[^\\\""]+)\"""", ""meaning"": ""Query string""}, {""part"": ""(?P<rcode>\\\\S+)"", ""meaning"": ""Return code""}, {""part"": ""(?P<flags>\\\\S+)"", ""meaning"": ""Flags""}, {""part"": ""(?P<size>\\\\d+)"", ""meaning"": ""Response size""}, {""part"": ""(?P<duration>\\\\S+)"", ""meaning"": ""Duration token""}, {""part"": ""$"", ""meaning"": ""End""}]"
+clickhouse,clickhouse_log,clickhouse,^(?P<timestamp>\\d{4}\\.\\d{2}\\.\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{6}) \\[\\s*(?P<thread>\\d+)\\s*]\\s+(?P<context>\\{.*?\\})\\s+<(?P<level>[A-Za-z]+)>\\s+(?P<component>[^\\s]+) \\((?P<module>[^)]+)\\):\\s*(?P<message>.*)$,clickhouse,"ClickHouse server log entries with timestamp, thread id, context, level, component, module, and message.","^(?P<timestamp>\d{4}\.\d{2}\.\d{2} \d{2}:\d{2}:\d{2}\.\d{6})
+ \s+\[\s*(?P<thread>\d+)\s*]
+ \s+(?P<context>\{.*?\})
+ \s+<(?P<level>[A-Za-z]+)>
+ \s+(?P<component>[^\s]+)
+ \s+\((?P<module>[^)]+)\):
+ \s*(?P<message>.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""(?P<timestamp>\\\\d{4}\\\\.\\\\d{2}\\\\.\\\\d{2} \\\\d{2}:\\\\d{2}:\\\\d{2}\\\\.\\\\d{6})"", ""meaning"": ""Timestamp with microseconds""}, {""part"": ""\\[\\s*(?P<thread>\\\\d+)\\s*]"", ""meaning"": ""Thread id""}, {""part"": ""(?P<context>\\{.*?\\})"", ""meaning"": ""Context JSON""}, {""part"": ""<(?P<level>[A-Za-z]+)>"", ""meaning"": ""Log level""}, {""part"": ""(?P<component>[^\\\\s]+)"", ""meaning"": ""Component""}, {""part"": ""\\((?P<module>[^)]+)\\)"", ""meaning"": ""Module""}, {""part"": ""(?P<message>.*)"", ""meaning"": ""Message""}, {""part"": ""$"", ""meaning"": ""End""}]"
+cef,cef_security,cef_syslog,"^<(?P<priority>\\d+)>(?P<timestamp>\\d{1,2}/\\d{2}/\\d{4} \\d{2}:\\d{2}(?::\\d{2})?) (?P<host>\\S+) (?P<cef>CEF:[^$]+)$",cef,Syslog envelope containing an ArcSight CEF payload.,"^<(?P<priority>\d+)>
+ (?P<timestamp>\d{1,2}/\d{2}/\d{4} \d{2}:\d{2}(?::\d{2})?)
+ (?P<host>\S+)
+ (?P<cef>CEF:[^$]+)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""<(?P<priority>\\\\d+)>"", ""meaning"": ""Syslog priority""}, {""part"": ""(?P<timestamp>\\\\d{1,2}/\\\\d{2}/\\\\d{4} \\\\d{2}:\\\\d{2}(?::\\\\d{2})?)"", ""meaning"": ""CEF timestamp""}, {""part"": ""(?P<host>\\\\S+)"", ""meaning"": ""Host""}, {""part"": ""(?P<cef>CEF:[^$]+)"", ""meaning"": ""CEF payload""}, {""part"": ""$"", ""meaning"": ""End""}]"
+fluentbit,fluentbit_router,fluentbit,"^\\{\\s*""date""\\s*:\\s*(?P<date>[-+0-9\\.]+)\\s*,\\s*""container_name""\\s*:\\s*""(?P<container>[^""]+)"".*""log""\\s*:\\s*""(?P<log>[^""]+)"".*\\}$",fluent_bit,"Fluent Bit router JSON with date, container_name, and log fields.","^\{\s*""date""\s*:\s*(?P<date>[-+0-9\.]+)
+ \s*,\s*""container_name""\s*:\s*""(?P<container>[^""]+)""
+ .*""log""\s*:\s*""(?P<log>[^""]+)"".*\}$","[{""part"": ""^"", ""meaning"": ""Start of JSON""}, {""part"": ""\""date\""\\s*:\\s*(?P<date>[-+0-9\\.]+)"", ""meaning"": ""date field""}, {""part"": ""\""container_name\""\\s*:\\s*\""(?P<container>[^\""]+)\"""", ""meaning"": ""container_name""}, {""part"": ""\""log\""\\s*:\\s*\""(?P<log>[^\""]+)\"""", ""meaning"": ""log field""}, {""part"": ""}"", ""meaning"": ""End of JSON""}]"
+infoblox_dns,dns_event,infoblox_dns,"^""[^""]+"":""[^""]+""(?:,\s*""[^""]+"":""[^""]+"")*$",infoblox_dns,Infoblox DNS event formatted as comma-separated quoted key:value pairs.,"^""[^""]+"":""[^""]+""
+ (?:,\s*""[^""]+"":""[^""]+"")*$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""\""[^\\\""]+\"":\""[^\\\""]+\"""", ""meaning"": ""First key:value pair""}, {""part"": ""(?:,\\s*\""[^\\\""]+\"":\""[^\\\""]+\"")*"", ""meaning"": ""Additional pairs""}, {""part"": ""$"", ""meaning"": ""End""}]"
+kubernetes,kubernetes_event,kubernetes,^(?P<timestamp>\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z) \\[(?P<pod>[\\w\\-_.]+)] \\[(?P<severity>[^\\]]+)] (?P<message>.*)$,kubernetes,"Kubernetes event lines with timestamp, pod, severity, and message.","^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)
+ \s+\[(?P<pod>[\w\-_.]+)]
+ \s+\[(?P<severity>[^\]]+)]
+ \s+(?P<message>.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""(?P<timestamp>\\\\d{4}-\\\\d{2}-\\\\d{2}T\\\\d{2}:\\\\d{2}:\\\\d{2}(?:\\\\.\\\\d+)?Z)"", ""meaning"": ""Timestamp""}, {""part"": ""\\[(?P<pod>[\\\\w\\\\-_.]+)]"", ""meaning"": ""Pod""}, {""part"": ""\\[(?P<severity>[^\\]]+)]"", ""meaning"": ""Severity""}, {""part"": ""(?P<message>.*)"", ""meaning"": ""Message""}, {""part"": ""$"", ""meaning"": ""End""}]"
+java,java_application,java_app,^(?P<timestamp>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d+) \\[(?P<thread>[^\\]]+)] (?P<level>[A-Z]+) (?P<logger>[^ ]+) - (?P<message>.*)$,java,"Java application log with timestamp, thread, level, logger, and message.","^(?P<timestamp>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d+)
+ \s+\[(?P<thread>[^\]]+)]
+ \s+(?P<level>[A-Z]+)
+ \s+(?P<logger>[^ ]+)
+ \s+-\s+(?P<message>.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""(?P<timestamp>\\\\d{4}-\\\\d{2}-\\\\d{2} \\\\d{2}:\\\\d{2}:\\\\d{2}\\\\.\\\\d+)"", ""meaning"": ""Timestamp""}, {""part"": ""\\[(?P<thread>[^\\]]+)]"", ""meaning"": ""Thread""}, {""part"": ""(?P<level>[A-Z]+)"", ""meaning"": ""Level""}, {""part"": ""(?P<logger>[^ ]+)"", ""meaning"": ""Logger""}, {""part"": ""(?P<message>.*)"", ""meaning"": ""Message""}, {""part"": ""$"", ""meaning"": ""End""}]"
+security_alert,security_alert,security_alert,^(?P<timestamp>\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z) ALERT \\[Priority: (?P<priority>\\d+)] (?P<message>.*)$,security,Snort/Suricata-style ALERT lines with ISO timestamp and priority.,"^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)
+ \s+ALERT
+ \s+\[Priority: (?P<priority>\d+)]
+ \s+(?P<message>.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""(?P<timestamp>\\\\d{4}-\\\\d{2}-\\\\d{2}T\\\\d{2}:\\\\d{2}:\\\\d{2}(?:\\\\.\\\\d+)?Z)"", ""meaning"": ""Timestamp""}, {""part"": ""ALERT"", ""meaning"": ""Literal keyword""}, {""part"": ""\\[Priority: (?P<priority>\\\\d+)]"", ""meaning"": ""Priority""}, {""part"": ""(?P<message>.*)"", ""meaning"": ""Message""}, {""part"": ""$"", ""meaning"": ""End""}]"
+content_management,content_management,content_management,(?i)blocklisted object filtered in move or copy,content_management,"Case-insensitive match for ""blocklisted object filtered in move or copy"" warnings.",(?i)blocklisted object filtered in move or copy,"[{""part"": ""(?i)"", ""meaning"": ""Case-insensitive flag""}, {""part"": ""blocklisted object filtered in move or copy"", ""meaning"": ""Literal phrase""}]"
+bigtable,gcp_bigtable_config,bigtable,^Creating new bigtable connections\\. config = BigtableConfig\\((?P<fields>.+)\\)$,bigtable,Google Cloud Bigtable client log describing BigtableConfig creation.,^Creating new bigtable connections\. config = BigtableConfig\((?P<fields>.+)\)$,"[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""Creating new bigtable connections."", ""meaning"": ""Literal text""}, {""part"": ""BigtableConfig\\((?P<fields>.+)\\)"", ""meaning"": ""Captured configuration""}, {""part"": ""$"", ""meaning"": ""End""}]"
+http_client_error,http_client_error,http_response_error,^Caught HttpResponse\\(status=(?P<status>\\d{3})\\); (?P<message>.+)$,http_client_error,HTTP client exception lines containing status and message.,"^Caught HttpResponse\(status=(?P<status>\d{3})\);
+ (?P<message>.+)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""Caught HttpResponse\\(status=(?P<status>\\\\d{3})\\)"", ""meaning"": ""Literal prefix and status""}, {""part"": ""(?P<message>.+)"", ""meaning"": ""Message""}, {""part"": ""$"", ""meaning"": ""End""}]"
+http_access,http_access,http_access,"^(?P<ip>\S+) (?P<ident>\S+) (?P<user>\S+) \[(?P<ts>[^\]]+)] ""(?P<method>\S+) (?P<path>\S+) (?P<proto>[^\""]*)"" (?P<status>\d{3}) (?P<size>\S+)(?: ""(?P<referrer>[^""]*)"" ""(?P<agent>[^""]*)"")?$",http_access,HTTP access logs in Common/Combined Log Format.,"^(?P<ip>\S+)
+ (?P<ident>\S+)
+ (?P<user>\S+)
+ \[(?P<ts>[^\]]+)]
+ ""(?P<method>\S+) (?P<path>\S+) (?P<proto>[^\""]*)""
+ (?P<status>\d{3})
+ (?P<size>\S+)
+ (?: ""(?P<referrer>[^""]*)"" ""(?P<agent>[^""]*)"")?$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""(?P<ip>\\S+)"", ""meaning"": ""Client IP""}, {""part"": ""(?P<ident>\\S+)"", ""meaning"": ""Ident user""}, {""part"": ""(?P<user>\\S+)"", ""meaning"": ""Authenticated user""}, {""part"": ""\\[(?P<ts>[^\\]]+)]"", ""meaning"": ""Timestamp""}, {""part"": ""\\\""(?P<method>\\S+) (?P<path>\\S+) (?P<proto>[^\\\\\""]*)\\\"""", ""meaning"": ""Request line""}, {""part"": ""(?P<status>\\d{3})"", ""meaning"": ""HTTP status""}, {""part"": ""(?P<size>\\S+)"", ""meaning"": ""Bytes sent""}, {""part"": ""(?: \\\\\\\""(?P<referrer>[^\\\\\\\""]*)\\\\\\\"" \\\\\\\""(?P<agent>[^\\\\\\\""]*)\\\\\\\"")?"", ""meaning"": ""Optional referrer/user-agent""}, {""part"": ""$"", ""meaning"": ""End""}]"
+nginx_ingress_access,nginx_ingress_access,nginx_ingress_access,"^(?P<ip>\S+) (?P<ident>\S+) (?P<user>\S+) \[(?P<ts>[^\]]+)] ""(?P<method>\S+) (?P<path>\S+) (?P<proto>[^\""]*)"" (?P<status>\d{3}) (?P<size>\S+) ""(?P<referrer>[^""]*)"" ""(?P<agent>[^""]*)"" (?P<req_length>\d+) (?P<req_time>[\d.]+) \[(?P<upstream_name>[^\]]*)] (?P<alt_upstream>\S+) (?P<upstream_addr>\S+) (?P<upstream_length>\S+) (?P<upstream_time>\S+) (?P<upstream_status>\d{3}) (?P<req_id>\S+)$",nginx_ingress,"NGINX ingress controller access log with upstream timing, request length, and request ID.","^(?P<ip>\S+) (?P<ident>\S+) (?P<user>\S+)
+ \[(?P<ts>[^\]]+)]
+ ""(?P<method>\S+) (?P<path>\S+) (?P<proto>[^\""]*)""
+ (?P<status>\d{3}) (?P<size>\S+)
+ ""(?P<referrer>[^""]*)"" ""(?P<agent>[^""]*)""
+ (?P<req_length>\d+) (?P<req_time>[\d.]+)
+ \[(?P<upstream_name>[^\]]*)]
+ (?P<alt_upstream>\S+) (?P<upstream_addr>\S+) (?P<upstream_length>\S+) (?P<upstream_time>\S+) (?P<upstream_status>\d{3}) (?P<req_id>\S+)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""(?P<ip>\\S+)"", ""meaning"": ""Client IP""}, {""part"": ""(?P<ts>[^\\]]+)"", ""meaning"": ""Local timestamp""}, {""part"": ""(?P<method>\\S+) (?P<path>\\S+) (?P<proto>[^\\\\\""]*)"", ""meaning"": ""Request line""}, {""part"": ""(?P<status>\\d{3}) (?P<size>\\S+)"", ""meaning"": ""Status and bytes sent to client""}, {""part"": ""(?P<req_length>\\d+)"", ""meaning"": ""Request length bytes""}, {""part"": ""(?P<req_time>[\\d.]+)"", ""meaning"": ""Request time seconds""}, {""part"": ""(?P<upstream_addr>\\S+)"", ""meaning"": ""Upstream address:port""}, {""part"": ""(?P<upstream_time>\\S+)"", ""meaning"": ""Upstream response time""}, {""part"": ""(?P<upstream_status>\\d{3})"", ""meaning"": ""Upstream status""}, {""part"": ""(?P<req_id>\\S+)"", ""meaning"": ""Request ID""}, {""part"": ""$"", ""meaning"": ""End""}]"
+cisco_lineproto,cisco_ios,cisco_ios,"^(?P<timestamp>\\w{3}\\s+\\d{1,2}\\s+\\d{2}:\\d{2}:\\d{2}) (?P<host>\\S+) %(?P<facility>[A-Z0-9_-]+)-(?P<severity>\\d+)-(?P<mnemonic>[A-Z0-9_-]+): (?P<message>.*)$",cisco_ios,Cisco IOS syslog with %FACILITY-SEVERITY-MNEMONIC signature and trailing message.,"^(?P<timestamp>\w{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})
+ (?P<host>\S+)
+ %(?P<facility>[A-Z0-9_-]+)
+ -
+ (?P<severity>\d+)
+ -
+ (?P<mnemonic>[A-Z0-9_-]+):
+ (?P<message>.*)$","[{""part"": ""^"", ""meaning"": ""Start of line""}, {""part"": ""(?P<timestamp>\\\\w{3}\\\\s+\\\\d{1,2}\\\\s+\\\\d{2}:\\\\d{2}:\\\\d{2})"", ""meaning"": ""Timestamp like Nov 08 20:18:28""}, {""part"": ""(?P<host>\\\\S+)"", ""meaning"": ""Hostname""}, {""part"": ""%"", ""meaning"": ""Literal percent""}, {""part"": ""(?P<facility>[A-Z0-9_-]+)"", ""meaning"": ""Facility code""}, {""part"": ""-"", ""meaning"": ""Dash separator""}, {""part"": ""(?P<severity>\\\\d+)"", ""meaning"": ""Severity 0-7""}, {""part"": ""-"", ""meaning"": ""Dash separator""}, {""part"": ""(?P<mnemonic>[A-Z0-9_-]+)"", ""meaning"": ""Cisco mnemonic""}, {""part"": "":"", ""meaning"": ""Colon""}, {""part"": ""(?P<message>.*)"", ""meaning"": ""Message body""}, {""part"": ""$"", ""meaning"": ""End of line""}]"
+syslog_standard,syslog,syslog,"^(?P<tsMon>\\w{3})\\s+(?P<tsDay>\\d{1,2})\\s+(?P<tsTime>\\d{2}:\\d{2}:\\d{2}) (?P<host>\\S+) (?P<process>[^\\[:]+)(?:\\[(?P<pid>\\d+)\\])?(?:\\s*:\\s+|\\s+)(?P<body>.*)$",syslog_standard,"BSD syslog lines with month/day/time, host, process, optional pid, and message.","^(?P<tsMon>\w{3})
+ \s+(?P<tsDay>\d{1,2})
+ \s+(?P<tsTime>\d{2}:\d{2}:\d{2})
+ (?P<host>\S+)
+ (?P<process>[^\[:]+)
+ (?:\[(?P<pid>\d+)])?
+ (?:\s*:\s+|\s+)
+ (?P<body>.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""(?P<tsMon>\\\\w{3})"", ""meaning"": ""Month""}, {""part"": ""(?P<tsDay>\\\\d{1,2})"", ""meaning"": ""Day""}, {""part"": ""(?P<tsTime>\\\\d{2}:\\\\d{2}:\\\\d{2})"", ""meaning"": ""Time""}, {""part"": ""(?P<host>\\\\S+)"", ""meaning"": ""Host""}, {""part"": ""(?P<process>[^\\[:]+)"", ""meaning"": ""Process""}, {""part"": ""(?:\\[(?P<pid>\\\\d+)])?"", ""meaning"": ""Optional PID""}, {""part"": ""(?P<body>.*)"", ""meaning"": ""Message""}, {""part"": ""$"", ""meaning"": ""End""}]"
+syslog_extended,syslog,syslog_extended,^(?P<tsFull>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}) (?P<host>\\S+) (?P<process>[^\\[:]+)(?:\\[(?P<pid>\\d+)\\])?(?:\\s*:\\s+|\\s+)(?P<body>.*)$,syslog_extended,Syslog lines with full ISO date/time prefix followed by host/process/pid/message.,"^(?P<tsFull>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})
+ (?P<host>\S+)
+ (?P<process>[^\[:]+)
+ (?:\[(?P<pid>\d+)])?
+ (?:\s*:\s+|\s+)
+ (?P<body>.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""(?P<tsFull>\\\\d{4}-\\\\d{2}-\\\\d{2} \\\\d{2}:\\\\d{2}:\\\\d{2})"", ""meaning"": ""Full timestamp""}, {""part"": ""(?P<host>\\\\S+)"", ""meaning"": ""Host""}, {""part"": ""(?P<process>[^\\[:]+)"", ""meaning"": ""Process""}, {""part"": ""(?:\\[(?P<pid>\\\\d+)])?"", ""meaning"": ""Optional PID""}, {""part"": ""(?P<body>.*)"", ""meaning"": ""Message""}, {""part"": ""$"", ""meaning"": ""End""}]"
+syslog_bsd,syslog,syslog_bsd,^<(?P<pri>\d+)>(?P<ts>[A-Z][a-z]{2}\s+\d{2}\s+\d{2}:\d{2}:\d{2})\s+(?P<host>\S+)\s+(?P<tag>[A-Za-z0-9._-]+)(?:\[(?P<pid>\d+)\])?:\s+(?P<msg>.*)$,syslog_standard,"BSD syslog with <PRI> prefix, timestamp, host, tag[pid], and message.","^<(?P<pri>\d+)>
+ (?P<ts>[A-Z][a-z]{2}\s+\d{2}\s+\d{2}:\d{2}:\d{2})
+ \s+(?P<host>\S+)
+ \s+(?P<tag>[A-Za-z0-9._-]+)
+ (?:\[(?P<pid>\d+)])?
+ :\s+(?P<msg>.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""<(?P<pri>\\\\d+)>"", ""meaning"": ""Priority""}, {""part"": ""(?P<ts>[A-Z][a-z]{2}\\\\s+\\\\d{2}\\\\s+\\\\d{2}:\\\\d{2}:\\\\d{2})"", ""meaning"": ""Timestamp""}, {""part"": ""(?P<host>\\\\S+)"", ""meaning"": ""Host""}, {""part"": ""(?P<tag>[A-Za-z0-9._-]+)"", ""meaning"": ""Tag/program""}, {""part"": ""(?:\\[(?P<pid>\\\\d+)])?"", ""meaning"": ""Optional PID""}, {""part"": ""(?P<msg>.*)"", ""meaning"": ""Message""}, {""part"": ""$"", ""meaning"": ""End""}]"
+syslog_rfc5424,syslog,syslog_rfc5424,^<(?P<pri>\\d+)>(?P<version>\\d+)\\s+(?P<timestamp>\\S+)\\s+(?P<host>\\S+)\\s+(?P<app>\\S+)\\s+(?P<procid>\\S+)\\s+(?P<msgid>\\S+)\\s+(?P<message>.*)$,syslog_rfc5424,"RFC5424 syslog with version, timestamp, host, app, procid, msgid, and message.","^<(?P<pri>\d+)>(?P<version>\d+)
+ \s+(?P<timestamp>\S+)
+ \s+(?P<host>\S+)
+ \s+(?P<app>\S+)
+ \s+(?P<procid>\S+)
+ \s+(?P<msgid>\S+)
+ \s+(?P<message>.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""<(?P<pri>\\\\d+)>"", ""meaning"": ""Priority""}, {""part"": ""(?P<version>\\\\d+)"", ""meaning"": ""Version""}, {""part"": ""(?P<timestamp>\\\\S+)"", ""meaning"": ""Timestamp""}, {""part"": ""(?P<host>\\\\S+)"", ""meaning"": ""Host""}, {""part"": ""(?P<app>\\\\S+)"", ""meaning"": ""App name""}, {""part"": ""(?P<procid>\\\\S+)"", ""meaning"": ""Process id""}, {""part"": ""(?P<msgid>\\\\S+)"", ""meaning"": ""Message id""}, {""part"": ""(?P<message>.*)"", ""meaning"": ""Message""}, {""part"": ""$"", ""meaning"": ""End""}]"
+leef,leef_log,leef,^LEEF:(?P<leefVersion>[^|]+)\|(?P<vendor>[^|]*)\|(?P<product>[^|]*)\|(?P<prodVersion>[^|]*)\|(?P<eventID>[^|]*)\|(?P<body>.*)$,leef,Raw LEEF (Log Event Extended Format) payload beginning with LEEF:version|vendor|product|...,"^LEEF:(?P<leefVersion>[^|]+)
+ \|(?P<vendor>[^|]*)
+ \|(?P<product>[^|]*)
+ \|(?P<prodVersion>[^|]*)
+ \|(?P<eventID>[^|]*)
+ \|(?P<body>.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""LEEF:(?P<leefVersion>[^|]+)"", ""meaning"": ""LEEF version""}, {""part"": ""\\|(?P<vendor>[^|]*)"", ""meaning"": ""Vendor""}, {""part"": ""\\|(?P<product>[^|]*)"", ""meaning"": ""Product""}, {""part"": ""\\|(?P<prodVersion>[^|]*)"", ""meaning"": ""Product version""}, {""part"": ""\\|(?P<eventID>[^|]*)"", ""meaning"": ""Event ID""}, {""part"": ""\\|(?P<body>.*)"", ""meaning"": ""Body key/values""}, {""part"": ""$"", ""meaning"": ""End""}]"
+leef_syslog,leef_log,leef_syslog,^<(?P<pri>\d+)>(?P<ts>[A-Z][a-z]{2}\s+\d{2}\s+\d{2}:\d{2}:\d{2})\s+(?P<host>\S+)\s+(?P<leef>LEEF:.*)$,leef_syslog,Syslog-prefixed LEEF payload with priority and host.,"^<(?P<pri>\d+)>
+ (?P<ts>[A-Z][a-z]{2}\s+\d{2}\s+\d{2}:\d{2}:\d{2})
+ \s+(?P<host>\S+)
+ \s+(?P<leef>LEEF:.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""<(?P<pri>\\\\d+)>"", ""meaning"": ""Priority""}, {""part"": ""(?P<ts>[A-Z][a-z]{2}\\\\s+\\\\d{2}\\\\s+\\\\d{2}:\\\\d{2}:\\\\d{2})"", ""meaning"": ""Timestamp""}, {""part"": ""(?P<host>\\\\S+)"", ""meaning"": ""Host""}, {""part"": ""(?P<leef>LEEF:.*)"", ""meaning"": ""LEEF payload""}, {""part"": ""$"", ""meaning"": ""End""}]"
+leef_host,leef_log,leef_host,^(?P<ts>[A-Z][a-z]{2}\s+\d{2}\s+\d{2}:\d{2}:\d{2})\s+(?P<host>\S+)\s+(?P<leef>LEEF:.*)$,leef_host,Timestamp + host prefix immediately followed by LEEF payload (no priority).,"^(?P<ts>[A-Z][a-z]{2}\s+\d{2}\s+\d{2}:\d{2}:\d{2})
+ \s+(?P<host>\S+)
+ \s+(?P<leef>LEEF:.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""(?P<ts>[A-Z][a-z]{2}\\\\s+\\\\d{2}\\\\s+\\\\d{2}:\\\\d{2}:\\\\d{2})"", ""meaning"": ""Timestamp""}, {""part"": ""(?P<host>\\\\S+)"", ""meaning"": ""Host""}, {""part"": ""(?P<leef>LEEF:.*)"", ""meaning"": ""LEEF payload""}, {""part"": ""$"", ""meaning"": ""End""}]"
+json_auto,json_structured,,,json_auto,,,
+object_storage,object_storage_access,object_storage,"^(?P<timestamp>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) (?P<bucket>\S+) \[(?P<method>[A-Z]+)\] (?P<path>\S+) ""(?P<user>[^""]*)"" (?P<status>\d{3}) (?P<status_text>\S+) Bytes_Sent: (?P<bytes>\d+)$",object_storage,"Object storage access log with timestamp, bucket, method, path, user, status, and bytes sent.","^(?P<timestamp>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})
+ (?P<bucket>\S+)
+ \[(?P<method>[A-Z]+)]
+ (?P<path>\S+)
+ ""(?P<user>[^""]*)""
+ (?P<status>\d{3})
+ (?P<status_text>\S+)
+ Bytes_Sent: (?P<bytes>\d+)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""(?P<timestamp>\\\\d{4}-\\\\d{2}-\\\\d{2} \\\\d{2}:\\\\d{2}:\\\\d{2})"", ""meaning"": ""Timestamp""}, {""part"": ""(?P<bucket>\\\\S+)"", ""meaning"": ""Bucket""}, {""part"": ""\\[(?P<method>[A-Z]+)]"", ""meaning"": ""HTTP method""}, {""part"": ""(?P<path>\\\\S+)"", ""meaning"": ""Path""}, {""part"": ""\""(?P<user>[^\""]*)\"""", ""meaning"": ""User""}, {""part"": ""(?P<status>\\\\d{3})"", ""meaning"": ""Status code""}, {""part"": ""(?P<status_text>\\\\S+)"", ""meaning"": ""Status text""}, {""part"": ""Bytes_Sent: (?P<bytes>\\\\d+)"", ""meaning"": ""Bytes sent""}, {""part"": ""$"", ""meaning"": ""End""}]"
+key_value,key_value,leading_timestamp,^(?P<ts>\\d{4}-\\d{2}-\\d{2}(?:T|\\s)\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z)?)\\s+,key_value,Logs that start with ISO-like timestamp followed by key=value pairs.,^(?P<ts>\d{4}-\d{2}-\d{2}(?:T|\s)\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z)?)\s+,"[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""(?P<ts>\\\\d{4}-\\\\d{2}-\\\\d{2}(?:T|\\\\s)\\\\d{2}:\\\\d{2}:\\\\d{2}(?:\\\\.\\\\d+)?(?:Z)?)"", ""meaning"": ""Leading timestamp token""}, {""part"": ""\\\\s+"", ""meaning"": ""Separator before key=value pairs""}]"
+apache_error,apache_error,apache_error,^\\[(?P<timestamp>[^\\]]+)]\\s+\\[(?P<module>[^\\]:]+):(?P<level>[^\\]]+)]\\s+\\[pid\\s+(?P<pid>\\d+):tid\\s+(?P<tid>\\d+)]\\s+\\[client[: ](?P<client>[^\\]]+)]\\s+(?P<message>.*)$,apache_error,"Apache HTTPD error_log entries containing timestamp, module:level, pid/tid, client, and message.","^\[(?P<timestamp>[^\]]+)]
+ \s+\[(?P<module>[^\]:]+):(?P<level>[^\]]+)]
+ \s+\[pid\s+(?P<pid>\d+):tid\s+(?P<tid>\d+)]
+ \s+\[client[: ](?P<client>[^\]]+)]
+ \s+(?P<message>.*)$","[{""part"": ""^"", ""meaning"": ""Start""}, {""part"": ""\\[(?P<timestamp>[^\\]]+)]"", ""meaning"": ""Timestamp""}, {""part"": ""\\[(?P<module>[^\\]:]+):(?P<level>[^\\]]+)]"", ""meaning"": ""Module and level""}, {""part"": ""\\[pid\\s+(?P<pid>\\\\d+):tid\\s+(?P<tid>\\\\d+)]"", ""meaning"": ""PID and TID""}, {""part"": ""\\[client[: ](?P<client>[^\\]]+)]"", ""meaning"": ""Client info""}, {""part"": ""(?P<message>.*)"", ""meaning"": ""Message""}, {""part"": ""$"", ""meaning"": ""End""}]"
+go_api,go_api_log,go_api_log,^(?P<timestamp>\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d+Z) (?P<level>[A-Z]+) (?P<source>[\\w./-]+):(?P<line>\\d+) (?P<body>.*)$,go_api,"Go service log with ISO8601 timestamp, level, source file:line, and trailing key/value segments.","^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z)
+ (?P<level>[A-Z]+)
+ (?P<source>[\w./-]+):(?P<line>\d+)
+ (?P<body>.*)$","[{""part"": ""^"", ""meaning"": ""Start of line""}, {""part"": ""(?P<timestamp>\\\\\\d{4}-\\\\\\d{2}-\\\\\\d{2}T\\\\\\d{2}:\\\\\\d{2}:\\\\\\d{2}\\\\.\\\\\\d+Z)"", ""meaning"": ""RFC3339 timestamp""}, {""part"": ""(?P<level>[A-Z]+)"", ""meaning"": ""Log level""}, {""part"": ""(?P<source>[\\\\w./-]+):(?P<line>\\\\d+)"", ""meaning"": ""Source file and line number""}, {""part"": ""(?P<body>.*)"", ""meaning"": ""Message plus key/value segments""}, {""part"": ""$"", ""meaning"": ""End of line""}]"
+aws_cloudtrail,aws_cloudtrail_event,aws_cloudtrail,"^\{.*(""awsRegion""|""arn:aws:iam)::.*$",aws_cloudtrail,"AWS CloudTrail JSON event containing eventTime, eventSource, and eventName fields.",,"[{""part"":""^"",""meaning"":""Start of JSON object""},{""part"":""\""eventSource\"""",""meaning"":""CloudTrail service""},{""part"":""\""eventName\"""",""meaning"":""Action name""},{""part"":""\""eventTime\"""",""meaning"":""Event timestamp""},{""part"":""}"",""meaning"":""End of JSON object""}]"

@@ -1,0 +1,1 @@
+Nov 08 20:34:28 11.9.43.82 LEEF:2.0|Datadog|Agent|5.14.16|65910|srcPostNAT=186.23.139.112 dstPreNATPort=63667 src=99.45.218.31 dstPort=53217 dstPostNATPort=23132 domain=forwardsynergistic.info cat=Failed srcPort=62836 usrName=Kshlerin1650 srcPreNATPort=47394 srcPostNATPort=49733 srcMAC=11:6b:12:e9:8d:6e dstPackets=8022

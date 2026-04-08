@@ -1,0 +1,28 @@
+.DS_Store
+.cache/
+
+# Local build outputs
+server
+bin/
+dist/
+build/
+out/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# Logs and temp files
+*.tmp
+*.temp
+temp_old.txt
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+

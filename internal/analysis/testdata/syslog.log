@@ -1,0 +1,1 @@
+Oct 20 21:35:24 firewall01 DENY policy-violation proto=TCP src=10.1.2.3 dst=203.0.113.1 sport=54321 dport=23 rule=TELNET-BLOCK

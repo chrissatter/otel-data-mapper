@@ -1,0 +1,127 @@
+log_type,field,method,expression,alias
+apache_error,@timestamp,regex,^\[(?P<timestamp>[^\]]+)\]\s+\[(?P<module>[^\]:]+):(?P<level>[^\]]+)\]\s+\[pid\s+(?P<pid>\d+):tid\s+(?P<tid>\d+)\]\s+\[client[: ](?P<client>[^\]]+)\]\s+(?P<message>.*)$,timestamp
+apache_error,client.address,regex,^\[(?P<timestamp>[^\]]+)\]\s+\[(?P<module>[^\]:]+):(?P<level>[^\]]+)\]\s+\[pid\s+(?P<pid>\d+):tid\s+(?P<tid>\d+)\]\s+\[client[: ](?P<client>[^\]]+)\]\s+(?P<message>.*)$,client
+apache_error,log.level,regex,^\[(?P<timestamp>[^\]]+)\]\s+\[(?P<module>[^\]:]+):(?P<level>[^\]]+)\]\s+\[pid\s+(?P<pid>\d+):tid\s+(?P<tid>\d+)\]\s+\[client[: ](?P<client>[^\]]+)\]\s+(?P<message>.*)$,level
+apache_error,message,regex,^\[(?P<timestamp>[^\]]+)\]\s+\[(?P<module>[^\]:]+):(?P<level>[^\]]+)\]\s+\[pid\s+(?P<pid>\d+):tid\s+(?P<tid>\d+)\]\s+\[client[: ](?P<client>[^\]]+)\]\s+(?P<message>.*)$,message
+apache_error,process.pid,regex,^\[(?P<timestamp>[^\]]+)\]\s+\[(?P<module>[^\]:]+):(?P<level>[^\]]+)\]\s+\[pid\s+(?P<pid>\d+):tid\s+(?P<tid>\d+)\]\s+\[client[: ](?P<client>[^\]]+)\]\s+(?P<message>.*)$,pid
+apache_error,process.thread.id,regex,^\[(?P<timestamp>[^\]]+)\]\s+\[(?P<module>[^\]:]+):(?P<level>[^\]]+)\]\s+\[pid\s+(?P<pid>\d+):tid\s+(?P<tid>\d+)\]\s+\[client[: ](?P<client>[^\]]+)\]\s+(?P<message>.*)$,tid
+aws_cloudtrail_event,@timestamp,regex,"attributes[""eventTime""]",timestamp
+aws_cloudtrail_event,auth.mfa.id,regex,"attributes[""additionalEventData.MFAIdentifier""]",auth_mfa_id
+aws_cloudtrail_event,auth.mfa.result,regex,"attributes[""additionalEventData.MFAUsed""]",auth_mfa_result
+aws_cloudtrail_event,cloud.account.id,regex,"attributes[""recipientAccountId""]",cloud_account_id
+aws_cloudtrail_event,cloud.region,regex,"attributes[""awsRegion""]",cloud_region
+aws_cloudtrail_event,event.action,regex,"attributes[""eventName""]",event_action
+aws_cloudtrail_event,event.category,regex,"attributes[""eventCategory""]",event_category
+aws_cloudtrail_event,event.id,regex,"attributes[""eventID""]",event_id
+aws_cloudtrail_event,event.outcome,regex,"attributes[""responseElements.ConsoleLogin""]",event_outcome
+aws_cloudtrail_event,event.provider,regex,"attributes[""eventSource""]",event_provider
+aws_cloudtrail_event,event.type,regex,"attributes[""eventType""]",event_type
+aws_cloudtrail_event,event.version,regex,"attributes[""eventVersion""]",event_version
+aws_cloudtrail_event,http.request.referrer,regex,"attributes[""additionalEventData.LoginTo""]",http_request_referrer
+aws_cloudtrail_event,service.name,regex,"attributes[""eventSource""]",service_name
+aws_cloudtrail_event,source.ip,regex,"attributes[""sourceIPAddress""]",source_ip
+aws_cloudtrail_event,user.arn,regex,"attributes[""userIdentity.arn""]",user_arn
+aws_cloudtrail_event,user.id,regex,"attributes[""userIdentity.principalId""]",user_id
+aws_cloudtrail_event,user.name,regex,"attributes[""userIdentity.userName""]",user_name
+aws_cloudtrail_event,user.type,regex,"attributes[""userIdentity.type""]",user_type
+aws_cloudtrail_event,user_agent.original,regex,"attributes[""userAgent""]",user_agent_original
+cef_security,cef.device_product,regex,CEF:[^|]*\|[^|]*\|(?P<device_product>[^|]*)\|,device_product
+cef_security,cef.device_vendor,regex,CEF:[^|]*\|(?P<device_vendor>[^|]*)\|,device_vendor
+cef_security,cef.device_version,regex,CEF:[^|]*\|[^|]*\|[^|]*\|(?P<device_version>[^|]*)\|,device_version
+cef_security,cef.extension.cs1,regex,\bcs1=(?P<cs1>[^\s]+),cs1
+cef_security,cef.extension.cs1Label,regex,\bcs1Label=(?P<cs1Label>[^\s]+),cs1Label
+cef_security,cef.extension.cs2,regex,\bcs2=(?P<cs2>[^\s]+),cs2
+cef_security,cef.extension.cs2Label,regex,\bcs2Label=(?P<cs2Label>[^\s]+),cs2Label
+cef_security,cef.extension.duser,regex,\bduser=(?P<duser>[^\s]+),duser
+cef_security,cef.extension.msg,regex,\bmsg=(?P<msg>.*),msg
+cef_security,cef.extension.shost,regex,\bshost=(?P<shost>.+?)\s*cs1Label=,shost
+cef_security,cef.extension.src,regex,\bsrc=(?P<src>[^\s]+),src
+cef_security,cef.extension.suser,regex,\bsuser=(?P<suser>[^\s]+),suser
+cef_security,cef.signature_id,regex,CEF:[^|]*\|[^|]*\|[^|]*\|[^|]*\|(?P<signature_id>[^|]*)\|,signature_id
+cisco_ios,cisco.facility,regex,%(?P<cisco_facility>[A-Z0-9_-]+)-\d+-[A-Z0-9_-]+:,cisco_facility
+cisco_ios,cisco.mnemonic,regex,%(?:[A-Z0-9_-]+)-\d+-(?P<cisco_mnemonic>[A-Z0-9_-]+):,cisco_mnemonic
+cisco_ios,event.severity,regex,%(?:[A-Z0-9_-]+)-(?P<event_severity>\d+)-[A-Z0-9_-]+:,event_severity
+cisco_ios,event.state,regex,changed state to (?P<event_state>\w+),event_state
+cisco_ios,network.interface.name,regex,"Interface (?P<network_interface_name>[^,]+)",network_interface_name
+dns_event,@timestamp,regex,"(?:^|,|\{)\s*""EventTime""\s*:\s*""(?P<timestamp>[^""]*)""",timestamp
+dns_event,FeedType,regex,"(?:^|,|\{)\s*""FeedType""\s*:\s*""(?P<feedtype>[^""]*)""",feedtype
+dns_event,Pid,regex,"(?:^|,|\{)\s*""Pid""\s*:\s*""(?P<pid>[^""]*)""",pid
+dns_event,TClass,regex,"(?:^|,|\{)\s*""TClass""\s*:\s*""(?P<tclass>[^""]*)""",tclass
+dns_event,TProperty,regex,"(?:^|,|\{)\s*""TProperty""\s*:\s*""(?P<tproperty>[^""]*)""",tproperty
+dns_event,client.address,regex,"(?:^|,|\{)\s*""QIP""\s*:\s*""(?P<client_address>[^""]*)""",client_address
+dns_event,client.port,regex,"(?:^|,|\{)\s*""QPort""\s*:\s*""(?P<client_port>[^""]*)""",client_port
+dns_event,dns.answers.data,regex,"(?:^|,|\{)\s*""RData""\s*:\s*""(?P<dns_answers_data>[^""]*)""",dns_answers_data
+dns_event,dns.question.name,regex,"(?:^|,|\{)\s*""QName""\s*:\s*""(?P<dns_question_name>[^""]*)""",dns_question_name
+dns_event,dns.question.type,regex,"(?:^|,|\{)\s*""QType""\s*:\s*""(?P<dns_question_type>[^""]*)""",dns_question_type
+dns_event,dns.response_code,regex,"(?:^|,|\{)\s*""RCode""\s*:\s*""(?P<dns_response_code>[^""]*)""",dns_response_code
+dns_event,network.name,regex,"(?:^|,|\{)\s*""Network""\s*:\s*""(?P<network_name>[^""]*)""",network_name
+dns_event,network.transport,regex,"(?:^|,|\{)\s*""Protocol""\s*:\s*""(?P<network_transport>[^""]*)""",network_transport
+dns_event,observer.geo.country_name,regex,"(?:^|,|\{)\s*""Country""\s*:\s*""(?P<observer_geo_country_name>[^""]*)""",observer_geo_country_name
+dns_event,observer.mac,regex,"(?:^|,|\{)\s*""MacAddress""\s*:\s*""(?P<observer_mac>[^""]*)""",observer_mac
+dns_event,observer.name,regex,"(?:^|,|\{)\s*""Device""\s*:\s*""(?P<observer_name>[^""]*)""",observer_name
+dns_event,observer.os.version,regex,"(?:^|,|\{)\s*""OSVersion""\s*:\s*""(?P<observer_os_version>[^""]*)""",observer_os_version
+dns_event,rule.name,regex,"(?:^|,|\{)\s*""PolicyName""\s*:\s*""(?P<rule_name>[^""]*)""",rule_name
+dns_event,server.address,regex,"(?:^|,|\{)\s*""RIP""\s*:\s*""(?P<server_address>[^""]*)""",server_address
+dns_event,server.port,regex,"(?:^|,|\{)\s*""RPort""\s*:\s*""(?P<server_port>[^""]*)""",server_port
+dns_event,threat.feed.name,regex,"(?:^|,|\{)\s*""FeedName""\s*:\s*""(?P<threat_feed_name>[^""]*)""",threat_feed_name
+dns_event,threat.indicator.confidence,regex,"(?:^|,|\{)\s*""Confidence""\s*:\s*""(?P<threat_indicator_confidence>[^""]*)""",threat_indicator_confidence
+dns_event,user.name,regex,"(?:^|,|\{)\s*""User""\s*:\s*""(?P<user_name>[^""]*)""",user_name
+dns_resolver,client.address,regex,\[[A-Z]+\]\s+(?P<client_address>[0-9A-Fa-f:\.]+),client_address
+dns_resolver,client.port,regex,(?P<client_port>\d+)\s+-\s+,client_port
+dns_resolver,dns.header_flags,regex,"\s+(?P<dns_header_flags>(?:qr|rd|ra|ad|,)+)",dns_header_flags
+dns_resolver,dns.id,regex,"-\s+(?P<dns_id>\d+)\s+""",dns_id
+dns_resolver,dns.question.class,regex,"""\w+\s+(?P<dns_question_class>\w+)\s+[^""']+""",dns_question_class
+dns_resolver,dns.question.name,regex,"""\w+\s+\w+\s+(?P<dns_question_name>[^""']+)""",dns_question_name
+dns_resolver,dns.question.type,regex,"""(?P<dns_question_type>\w+)\s+\w+\s+[^""']+""",dns_question_type
+dns_resolver,dns.response.size,regex,\s+(?P<dns_response_size>\d+)\s+\d+,dns_response_size
+dns_resolver,dns.response.time_sec,regex,\s+(?P<dns_response_time_sec>\d+(?:\.\d+)?)$,dns_response_time_sec
+dns_resolver,dns.response_code,regex,"""\s+(?P<dns_response_code>\S+)",dns_response_code
+go_api_log,@timestamp,regex,^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z)\s+(?P<level>[A-Z]+)\s+(?P<source>[\w./-]+):(?P<line>\d+)\s+(?P<body>.*)$,timestamp
+go_api_log,auth.password,regex,password:(?P<auth_password>\S+),auth_password
+go_api_log,code.filepath,regex,^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z)\s+(?P<level>[A-Z]+)\s+(?P<source>[\w./-]+):(?P<line>\d+)\s+(?P<body>.*)$,source
+go_api_log,code.lineno,regex,^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z)\s+(?P<level>[A-Z]+)\s+(?P<source>[\w./-]+):(?P<line>\d+)\s+(?P<body>.*)$,line
+go_api_log,http.request.method,regex,method:(?P<http_request_method>\S+),http_request_method
+go_api_log,http.request.uri,regex,uri:(?P<http_request_uri>\S+),http_request_uri
+go_api_log,log.level,regex,^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z)\s+(?P<level>[A-Z]+)\s+(?P<source>[\w./-]+):(?P<line>\d+)\s+(?P<body>.*)$,level
+go_api_log,message,regex,^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z)\s+(?P<level>[A-Z]+)\s+(?P<source>[\w./-]+):(?P<line>\d+)\s+(?P<body>.*)$,body
+go_api_log,processing.latency,regex,latency:(?P<processing_latency>\d+(?:ms|s|us|ns)),processing_latency
+go_api_log,service.name,regex,request (?P<service_name>\S+),service_name
+http_access,client.address,regex,^(?P<client_address>\S+),client_address
+http_access,http.request.header.referer,regex,"""\s\d{3}\s\d+\s""(?P<http_request_header_referer>[^""]*)""",http_request_header_referer
+http_access,http.request.method,regex,"""(?P<http_request_method>[A-Z]+)\s",http_request_method
+http_access,http.response.body.size,regex,"""\s\d{3}\s(?P<http_response_body_size>\d+)",http_response_body_size
+http_access,http.response.status_code,regex,"""\s(?P<http_response_status_code>\d{3})\s",http_response_status_code
+http_access,url.path,regex,"""(?:GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS)\s(?P<url_path>[^ ]+)",url_path
+http_access,user_agent.original,regex,""" ""(?P<user_agent_original>.+)""$",user_agent_original
+kubernetes_event,k8s.pod.uid,regex,^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z) \[(?P<pod>[\w\-_.]+)\] \[(?P<severity>[^\]]+)\] (?P<message>.*)$,pod
+kubernetes_event,log.level,regex,^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z) \[(?P<pod>[\w\-_.]+)\] \[(?P<severity>[^\]]+)\] (?P<message>.*)$,severity
+kubernetes_event,message,regex,^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z) \[(?P<pod>[\w\-_.]+)\] \[(?P<severity>[^\]]+)\] (?P<message>.*)$,message
+nginx_ingress_access,client.address,regex,^(?P<client_address>\S+),client_address
+nginx_ingress_access,destination.address,regex,]\s\S+\s(?P<destination_address>[^: ]+):(?P<destination_port>\d+),destination_address
+nginx_ingress_access,destination.port,regex,]\s\S+\s(?P<destination_address>[^: ]+):(?P<destination_port>\d+),destination_port
+nginx_ingress_access,event.duration,regex,"""\s""[^""]*""\s\d+\s(?P<event_duration>[\d.]+)\s",event_duration
+nginx_ingress_access,http.request.bytes,regex,"""\s""[^""]*""\s(?P<http_request_bytes>\d+)",http_request_bytes
+nginx_ingress_access,http.request.header.referer,regex,"""\s\d{3}\s\d+\s""(?P<http_request_header_referer>[^""]*)""",http_request_header_referer
+nginx_ingress_access,http.request.id,regex,(?P<http_request_id>[A-Za-z0-9-]+)$,http_request_id
+nginx_ingress_access,http.request.method,regex,"""(?P<http_request_method>[A-Z]+)\s",http_request_method
+nginx_ingress_access,http.response.body.bytes,regex,"""\s\d{3}\s(?P<http_response_body_bytes>\d+)",http_response_body_bytes
+nginx_ingress_access,http.response.status_code,regex,"""\s(?P<http_response_status_code>\d{3})\s",http_response_status_code
+nginx_ingress_access,reverse_proxy.upstream.response.time_sec,regex,\s(?P<reverse_proxy_upstream_response_time_sec>[\d.]+)\s\d{3}\s[A-Za-z0-9-]+$,reverse_proxy_upstream_response_time_sec
+nginx_ingress_access,reverse_proxy.upstream.status_code,regex,\s(?P<reverse_proxy_upstream_status_code>\d{3})\s[A-Za-z0-9-]+$,reverse_proxy_upstream_status_code
+nginx_ingress_access,service.target.name,regex,\[(?P<service_target_name>[^\]]*)],service_target_name
+nginx_ingress_access,url.path,regex,"""(?:GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS)\s(?P<url_path>[^ ]+)",url_path
+nginx_ingress_access,user_agent.original,regex,"""\s""(?P<user_agent_original>[^""]*)""\s\d+",user_agent_original
+syslog,host,regex,"^(?P<tsMon>\w{3})\s+(?P<tsDay>\d{1,2})\s+(?P<tsTime>\d{2}:\d{2}:\d{2}) (?P<host>\S+) (?P<process>[^\[:]+)(?:\[(?P<pid>\d+)\])?(?:\s*:\s+|\s+)(?P<body>.*)$",host
+syslog,message,regex,"^(?P<tsMon>\w{3})\s+(?P<tsDay>\d{1,2})\s+(?P<tsTime>\d{2}:\d{2}:\d{2}) (?P<host>\S+) (?P<process>[^\[:]+)(?:\[(?P<pid>\d+)\])?(?:\s*:\s+|\s+)(?P<body>.*)$",body
+syslog,pid,regex,"^(?P<tsMon>\w{3})\s+(?P<tsDay>\d{1,2})\s+(?P<tsTime>\d{2}:\d{2}:\d{2}) (?P<host>\S+) (?P<process>[^\[:]+)(?:\[(?P<pid>\d+)\])?(?:\s*:\s+|\s+)(?P<body>.*)$",pid
+syslog,process,regex,"^(?P<tsMon>\w{3})\s+(?P<tsDay>\d{1,2})\s+(?P<tsTime>\d{2}:\d{2}:\d{2}) (?P<host>\S+) (?P<process>[^\[:]+)(?:\[(?P<pid>\d+)\])?(?:\s*:\s+|\s+)(?P<body>.*)$",process
+windows_event,event.action,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",taskCategory
+windows_event,event.code,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",eventCode
+windows_event,event.provider,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",sourceName
+windows_event,event.reason,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",keywords
+windows_event,event.type,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",eventType
+windows_event,host.name,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",computerName
+windows_event,log.file.name,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",logName
+windows_event,log.record_id,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",recordNumber
+windows_event,message,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",message
+windows_event,winlog.task,regex,"^(?P<timestamp>\d{2}/\d{2}/\d{4} \d{1,2}:\d{2}:\d{2} (?:AM|PM)) LogName=(?P<logName>\S+) SourceName=(?P<sourceName>.+?) EventCode=(?P<eventCode>\d+) EventType=(?P<eventType>\d+) Type=(?P<type>\S+) ComputerName=(?P<computerName>\S+) TaskCategory=(?P<taskCategory>[^ ]+) OpCode=(?P<opCode>\S+) RecordNumber=(?P<recordNumber>\S+) Keywords=(?P<keywords>.+?) Message=(?P<message>.*)$",taskCategory

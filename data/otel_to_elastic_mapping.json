@@ -1,0 +1,262 @@
+[
+  {
+    "otel_key": "service.name",
+    "elastic_field": "service.name"
+  },
+  {
+    "otel_key": "service.namespace",
+    "elastic_field": "service.namespace"
+  },
+  {
+    "otel_key": "service.version",
+    "elastic_field": "service.version"
+  },
+  {
+    "otel_key": "deployment.environment",
+    "elastic_field": "service.environment"
+  },
+  {
+    "otel_key": "telemetry.sdk.name",
+    "elastic_field": "agent.name"
+  },
+  {
+    "otel_key": "telemetry.sdk.version",
+    "elastic_field": "agent.version"
+  },
+  {
+    "otel_key": "telemetry.sdk.language",
+    "elastic_field": "agent.language.name"
+  },
+  {
+    "otel_key": "cloud.provider",
+    "elastic_field": "cloud.provider"
+  },
+  {
+    "otel_key": "cloud.region",
+    "elastic_field": "cloud.region"
+  },
+  {
+    "otel_key": "host.name",
+    "elastic_field": "host.hostname"
+  },
+  {
+    "otel_key": "host.id",
+    "elastic_field": "host.id"
+  },
+  {
+    "otel_key": "container.id",
+    "elastic_field": "container.id"
+  },
+  {
+    "otel_key": "container.name",
+    "elastic_field": "container.name"
+  },
+  {
+    "otel_key": "k8s.namespace.name",
+    "elastic_field": "kubernetes.namespace"
+  },
+  {
+    "otel_key": "k8s.pod.name",
+    "elastic_field": "kubernetes.pod.name"
+  },
+  {
+    "otel_key": "k8s.pod.uid",
+    "elastic_field": "kubernetes.pod.uid"
+  },
+  {
+    "otel_key": "k8s.container.name",
+    "elastic_field": "kubernetes.container.name"
+  },
+  {
+    "otel_key": "k8s.node.name",
+    "elastic_field": "kubernetes.node.name"
+  },
+  {
+    "otel_key": "trace_id",
+    "elastic_field": "trace.id"
+  },
+  {
+    "otel_key": "span_id",
+    "elastic_field": "span.id"
+  },
+  {
+    "otel_key": "parent_span_id",
+    "elastic_field": "parent.id"
+  },
+  {
+    "otel_key": "span.name",
+    "elastic_field": "span.name"
+  },
+  {
+    "otel_key": "span.kind",
+    "elastic_field": "span.kind"
+  },
+  {
+    "otel_key": "status.code",
+    "elastic_field": "event.outcome"
+  },
+  {
+    "otel_key": "status.message",
+    "elastic_field": "error.message"
+  },
+  {
+    "otel_key": "enduser.id",
+    "elastic_field": "user.id"
+  },
+  {
+    "otel_key": "enduser.role",
+    "elastic_field": "user.roles"
+  },
+  {
+    "otel_key": "service.namespace",
+    "elastic_field": "service.namespace"
+  },
+  {
+    "otel_key": "http.method",
+    "elastic_field": "http.request.method"
+  },
+  {
+    "otel_key": "http.route",
+    "elastic_field": "url.path"
+  },
+  {
+    "otel_key": "http.target",
+    "elastic_field": "url.path"
+  },
+  {
+    "otel_key": "http.scheme",
+    "elastic_field": "url.scheme"
+  },
+  {
+    "otel_key": "http.host",
+    "elastic_field": "url.domain"
+  },
+  {
+    "otel_key": "http.url",
+    "elastic_field": "url.full"
+  },
+  {
+    "otel_key": "http.status_code",
+    "elastic_field": "http.response.status_code"
+  },
+  {
+    "otel_key": "net.peer.ip",
+    "elastic_field": "client.ip"
+  },
+  {
+    "otel_key": "net.host.ip",
+    "elastic_field": "host.ip"
+  },
+  {
+    "otel_key": "user_agent.original",
+    "elastic_field": "user_agent.original"
+  },
+  {
+    "otel_key": "user_agent.name",
+    "elastic_field": "user_agent.name"
+  },
+  {
+    "otel_key": "user_agent.version",
+    "elastic_field": "user_agent.version"
+  },
+  {
+    "otel_key": "db.system",
+    "elastic_field": "db.system"
+  },
+  {
+    "otel_key": "db.statement",
+    "elastic_field": "db.statement"
+  },
+  {
+    "otel_key": "db.operation",
+    "elastic_field": "event.action"
+  },
+  {
+    "otel_key": "db.name",
+    "elastic_field": "db.name"
+  },
+  {
+    "otel_key": "db.connection_string",
+    "elastic_field": "db.connection_string"
+  },
+  {
+    "otel_key": "messaging.system",
+    "elastic_field": "message.queue.name"
+  },
+  {
+    "otel_key": "messaging.destination",
+    "elastic_field": "destination.address"
+  },
+  {
+    "otel_key": "messaging.operation",
+    "elastic_field": "event.action"
+  },
+  {
+    "otel_key": "messaging.message_id",
+    "elastic_field": "message.id"
+  },
+  {
+    "otel_key": "rpc.system",
+    "elastic_field": "rpc.system"
+  },
+  {
+    "otel_key": "rpc.service",
+    "elastic_field": "rpc.service"
+  },
+  {
+    "otel_key": "rpc.method",
+    "elastic_field": "rpc.method"
+  },
+  {
+    "otel_key": "grpc.status_code",
+    "elastic_field": "grpc.status_code"
+  },
+  {
+    "otel_key": "exception.type",
+    "elastic_field": "error.type"
+  },
+  {
+    "otel_key": "exception.message",
+    "elastic_field": "error.message"
+  },
+  {
+    "otel_key": "exception.stacktrace",
+    "elastic_field": "error.stack_trace"
+  },
+  {
+    "otel_key": "log.severity",
+    "elastic_field": "log.level"
+  },
+  {
+    "otel_key": "log.severity_number",
+    "elastic_field": "log.logger.level_num"
+  },
+  {
+    "otel_key": "log.record.uid",
+    "elastic_field": "event.id"
+  },
+  {
+    "otel_key": "message",
+    "elastic_field": "message"
+  },
+  {
+    "otel_key": "attributes.*",
+    "elastic_field": "labels.*"
+  },
+  {
+    "otel_key": "metric.name",
+    "elastic_field": "metricset.name"
+  },
+  {
+    "otel_key": "metric.type",
+    "elastic_field": "metric.type"
+  },
+  {
+    "otel_key": "metric.unit",
+    "elastic_field": "metric.unit"
+  },
+  {
+    "otel_key": "service.instance.id",
+    "elastic_field": "service.node.name"
+  }
+]
